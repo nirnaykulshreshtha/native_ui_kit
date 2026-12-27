@@ -95,8 +95,125 @@ final List<CatalogEntry> overlayEntries = <CatalogEntry>[
     },
   ),
   CatalogEntry(
+    id: 'native_sheet',
+    title: 'System Sheet',
+    icon: NativeIconToken.list,
+    summary: "The platform's own sheet, with native content and steps.",
+    ios: 'UISheetPresentationController with a SwiftUI List',
+    android: 'Compose ModalBottomSheet with segmented rows',
+    keywords: 'bottom sheet modal detents form',
+    code: '''final quality = await showNativeSheet<String>(
+  context: context,
+  builder: (sheet) => NativeSheetContent(
+    title: 'Download',
+    sections: [
+      NativeSheetSection(
+        header: 'Quality',
+        items: [
+          for (final option in options)
+            NativeSheetRow(
+              title: option,
+              accessory: NativeSheetAccessory.checkmark,
+              value: option == chosen,
+              onTap: () {
+                chosen = option;
+                sheet.update();
+              },
+            ),
+        ],
+      ),
+    ],
+    button: NativeSheetButton(
+      label: 'Download',
+      onPressed: () => sheet.close(chosen),
+    ),
+  ),
+);''',
+    demo: (d) {
+      final detents = d.flag('Half height first');
+      final dismissible = d.flag('Can be dismissed', initial: true);
+      d.eventRow();
+      return NativeButton(
+        label: 'Open system sheet',
+        variant: NativeButtonVariant.filled,
+        testId: 'open_native_sheet',
+        onPressed: () async {
+          var chosen = '1080p';
+          var name = '';
+          var more = false;
+          final result = await showNativeSheet<String>(
+            context: d.context,
+            dismissible: dismissible,
+            detents: detents
+                ? const [NativeSheetDetent.medium, NativeSheetDetent.large]
+                : const [NativeSheetDetent.fit],
+            builder: (sheet) {
+              void change(VoidCallback update) {
+                update();
+                sheet.update();
+              }
+
+              return NativeSheetContent(
+                title: more ? 'More' : 'Download',
+                subtitle: more ? null : 'Morning walk',
+                page: more ? 1 : 0,
+                onBack: more ? () => change(() => more = false) : null,
+                sections: more
+                    ? [
+                        NativeSheetSection(
+                          items: [
+                            NativeSheetField(
+                              label: 'File name',
+                              onChanged: (text) => name = text,
+                            ),
+                            const NativeSheetRow(
+                              title: 'Cover',
+                              subtitle: 'Loading',
+                              progress: -1,
+                            ),
+                          ],
+                        ),
+                      ]
+                    : [
+                        NativeSheetSection(
+                          header: 'Quality',
+                          items: [
+                            for (final option in ['2160p', '1080p', '720p'])
+                              NativeSheetRow(
+                                title: option,
+                                accessory: NativeSheetAccessory.checkmark,
+                                value: option == chosen,
+                                onTap: () => change(() => chosen = option),
+                              ),
+                          ],
+                        ),
+                        NativeSheetSection(
+                          items: [
+                            NativeSheetRow(
+                              title: 'More',
+                              icon: NativeIconToken.settings,
+                              accessory: NativeSheetAccessory.disclosure,
+                              onTap: () => change(() => more = true),
+                            ),
+                          ],
+                        ),
+                      ],
+                button: NativeSheetButton(
+                  label: 'Download',
+                  icon: NativeIconToken.download,
+                  onPressed: () => sheet.close('$chosen $name'.trim()),
+                ),
+              );
+            },
+          );
+          d.event(result ?? 'Closed');
+        },
+      );
+    },
+  ),
+  CatalogEntry(
     id: 'bottom_sheet',
-    title: 'Bottom Sheet',
+    title: 'Bottom Sheet with Flutter content',
     icon: NativeIconToken.chevronUp,
     summary: 'Flutter content on a native sheet that can rest at set heights.',
     ios: 'Native sheet surface behind Flutter content',
