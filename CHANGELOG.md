@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Added `showNativeSheet`: the system's own sheet with native rows, choices, switches, fields, segments, row menus, progress, and steps.
 - Added `showNativeMenu`, which opens a menu at a point without a widget for each control.
