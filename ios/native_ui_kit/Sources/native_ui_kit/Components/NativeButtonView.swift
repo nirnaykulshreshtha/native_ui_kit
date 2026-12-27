@@ -307,6 +307,11 @@ func sfSymbolName(for token: WireIconToken) -> String {
   case .tools: return "wrench"
   case .face: return "face.smiling"
   case .favoriteOutline: return "heart"
+  case .download: return "arrow.down.to.line"
+  case .pause: return "pause.fill"
+  case .stop: return "stop.fill"
+  case .music: return "music.note"
+  case .video: return "film"
   }
 }
 

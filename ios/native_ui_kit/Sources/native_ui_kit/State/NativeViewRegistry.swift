@@ -253,6 +253,31 @@ final class NativeViewState: ObservableObject {
     }
   }
 
+  /// Changes one line of a sheet at once, then tells Dart about it.
+  private func changeSheetItem(
+    _ id: String, event: WireSheetEvent, _ update: (inout WireSheetItem) -> Void
+  ) {
+    change(WireSheetProps.self, event: event) { props in
+      for section in props.sections.indices {
+        for item in props.sections[section].items.indices
+        where props.sections[section].items[item].id == id {
+          update(&props.sections[section].items[item])
+        }
+      }
+    }
+  }
+
+  func toggleSheetItem(_ id: String, _ value: Bool) {
+    changeSheetItem(id, event: WireSheetEvent(action: .toggled, itemId: id, value: value)) {
+      $0.value = value
+    }
+  }
+
+  func selectSheetSegment(_ id: String, _ index: Int) {
+    let event = WireSheetEvent(action: .selected, itemId: id, index: Int64(index))
+    changeSheetItem(id, event: event) { $0.selectedIndex = Int64(index) }
+  }
+
   func pressItem(_ index: Int) {
     emit(WireItemPressedEvent(index: Int64(index)))
   }
@@ -351,6 +376,9 @@ final class NativeViewRegistry {
   private var registryDisposed = false
   private let images = NativeImageCache()
 
+  /// Shows dialogs, menus, and sheets, which have no platform view.
+  var presentations: NativePresentations?
+
   init(engineId: Int64, eventSink: NativeViewEventSink) {
     self.engineId = engineId
     self.eventSink = eventSink
@@ -401,6 +429,16 @@ final class NativeViewRegistry {
         )
       )
     }
+    if result.accepted, let presentations, NativePresentations.handles(config.props),
+      !presentations.show(state)
+    {
+      views.removeValue(forKey: config.viewId)
+      return WireApplyResult(
+        accepted: false,
+        errorCode: .lifecycleMisuse,
+        errorMessage: "There is no window to present in."
+      )
+    }
     return result
   }
 
@@ -421,12 +459,14 @@ final class NativeViewRegistry {
   }
 
   func disposeView(viewId: String) {
+    presentations?.dismiss(viewId: viewId)
     guard let removed = views.removeValue(forKey: viewId) else { return }
     removed.markDisposed()
   }
 
   func disposeAll() {
     registryDisposed = true
+    presentations?.dismissAll()
     images.removeAll()
     let all = Array(views.values)
     views.removeAll()

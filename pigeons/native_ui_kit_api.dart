@@ -71,6 +71,11 @@ enum WireIconToken {
   tools,
   face,
   favoriteOutline,
+  download,
+  pause,
+  stop,
+  music,
+  video,
 }
 
 enum WireButtonIconPosition { leading, trailing }
@@ -1026,6 +1031,106 @@ class WireDialogProps extends WireComponentProps {
   double? anchorY;
 }
 
+enum WireSheetItemKind { row, field, segments }
+
+/// One line of a sheet: a list row, a text field, or a choice of segments.
+/// Events name it by [id], so they stay right when the lines move.
+class WireSheetItem {
+  WireSheetItem({
+    required this.id,
+    required this.kind,
+    required this.title,
+    this.subtitle,
+    this.icon,
+    this.image,
+    this.trailingText,
+    required this.accessory,
+    required this.value,
+    required this.enabled,
+    required this.tappable,
+    required this.destructive,
+    this.progress,
+    required this.menu,
+    this.text,
+    required this.autofocus,
+    required this.options,
+    required this.selectedIndex,
+  });
+  String id;
+  WireSheetItemKind kind;
+  String title;
+  String? subtitle;
+  WireIconToken? icon;
+  WireImageSource? image;
+  String? trailingText;
+  WireListAccessory accessory;
+  bool value;
+  bool enabled;
+  bool tappable;
+  bool destructive;
+
+  /// From 0 to 1. Below 0 is indeterminate.
+  double? progress;
+  List<WireMenuItem> menu;
+
+  /// What a field starts with. Native owns the text from then on.
+  String? text;
+  bool autofocus;
+  List<String> options;
+  int selectedIndex;
+}
+
+class WireSheetSection {
+  WireSheetSection({
+    this.header,
+    this.footer,
+    required this.items,
+    required this.multiple,
+  });
+  String? header;
+  String? footer;
+  List<WireSheetItem> items;
+
+  /// Whether several checkmark rows can be on at once.
+  bool multiple;
+}
+
+enum WireSheetDetent { fit, medium, large }
+
+/// A system sheet with native content, presented while its view exists.
+class WireSheetProps extends WireComponentProps {
+  WireSheetProps({
+    required this.title,
+    this.subtitle,
+    required this.showsBack,
+    required this.page,
+    required this.sections,
+    this.buttonLabel,
+    this.buttonIcon,
+    required this.buttonEnabled,
+    this.buttonNote,
+    required this.detents,
+    required this.dismissible,
+    required this.closeLabel,
+    required this.backLabel,
+  });
+  String title;
+  String? subtitle;
+  bool showsBack;
+
+  /// Changes when the sheet shows another step, which starts at its top.
+  int page;
+  List<WireSheetSection> sections;
+  String? buttonLabel;
+  WireIconToken? buttonIcon;
+  bool buttonEnabled;
+  String? buttonNote;
+  List<WireSheetDetent> detents;
+  bool dismissible;
+  String closeLabel;
+  String backLabel;
+}
+
 /// Full state of one native view instance: identity, revision, and everything
 /// components share, plus the component's own [props].
 class WireViewConfig {
@@ -1123,6 +1228,33 @@ class WireDateEvent extends WireEventPayload {
   WireDateEvent({this.startMs, this.endMs});
   int? startMs;
   int? endMs;
+}
+
+enum WireSheetAction {
+  dismissed,
+  back,
+  button,
+  pressed,
+  menu,
+  selected,
+  toggled,
+  textChanged,
+  submitted,
+}
+
+class WireSheetEvent extends WireEventPayload {
+  WireSheetEvent({
+    required this.action,
+    this.itemId,
+    this.index,
+    this.value,
+    this.text,
+  });
+  WireSheetAction action;
+  String? itemId;
+  int? index;
+  bool? value;
+  String? text;
 }
 
 class WireImageEvent extends WireEventPayload {

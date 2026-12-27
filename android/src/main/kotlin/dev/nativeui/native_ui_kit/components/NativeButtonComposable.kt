@@ -84,6 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.nativeui.native_ui_kit.assets.TokenVectors
 import dev.nativeui.native_ui_kit.bridge.WireAndroidButtonShape
 import dev.nativeui.native_ui_kit.bridge.WireAndroidButtonSize
 import dev.nativeui.native_ui_kit.bridge.WireAndroidButtonStyle
@@ -484,5 +485,10 @@ internal fun WireIconToken.toImageVector(): ImageVector {
         WireIconToken.TOOLS -> Icons.Filled.Build
         WireIconToken.FACE -> Icons.Filled.Face
         WireIconToken.FAVORITE_OUTLINE -> Icons.Filled.FavoriteBorder
+        WireIconToken.DOWNLOAD -> TokenVectors.download
+        WireIconToken.PAUSE -> TokenVectors.pause
+        WireIconToken.STOP -> TokenVectors.stop
+        WireIconToken.MUSIC -> TokenVectors.music
+        WireIconToken.VIDEO -> TokenVectors.video
     }
 }

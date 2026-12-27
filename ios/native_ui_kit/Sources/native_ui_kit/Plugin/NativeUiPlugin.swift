@@ -17,6 +17,8 @@ public final class NativeUiPlugin: NSObject, FlutterPlugin, NativeUiHostApi {
     self.eventSink = sink
     self.registry = NativeViewRegistry(engineId: resolvedEngineId, eventSink: sink)
     super.init()
+    registry.presentations = NativePresentations(
+      hostViewController: { [weak registrar] in registrar?.viewController })
   }
 
   public nonisolated static func register(with registrar: FlutterPluginRegistrar) {

@@ -260,6 +260,11 @@ enum WireIconToken: Int, CaseIterable {
   case tools = 38
   case face = 39
   case favoriteOutline = 40
+  case download = 41
+  case pause = 42
+  case stop = 43
+  case music = 44
+  case video = 45
 }
 
 enum WireButtonIconPosition: Int, CaseIterable {
@@ -575,10 +580,34 @@ enum WireDialogKind: Int, CaseIterable {
   case menu = 2
 }
 
+enum WireSheetItemKind: Int, CaseIterable {
+  case row = 0
+  case field = 1
+  case segments = 2
+}
+
+enum WireSheetDetent: Int, CaseIterable {
+  case fit = 0
+  case medium = 1
+  case large = 2
+}
+
 enum WireChangePhase: Int, CaseIterable {
   case start = 0
   case change = 1
   case end = 2
+}
+
+enum WireSheetAction: Int, CaseIterable {
+  case dismissed = 0
+  case back = 1
+  case button = 2
+  case pressed = 3
+  case menu = 4
+  case selected = 5
+  case toggled = 6
+  case textChanged = 7
+  case submitted = 8
 }
 
 /// Generated class from Pigeon that represents data sent in messages.
@@ -3361,6 +3390,280 @@ struct WireDialogProps: WireComponentProps, Hashable, CustomStringConvertible {
   }
 }
 
+/// One line of a sheet: a list row, a text field, or a choice of segments.
+/// Events name it by [id], so they stay right when the lines move.
+///
+/// Generated class from Pigeon that represents data sent in messages.
+struct WireSheetItem: Hashable, CustomStringConvertible {
+  var id: String
+  var kind: WireSheetItemKind
+  var title: String
+  var subtitle: String? = nil
+  var icon: WireIconToken? = nil
+  var image: WireImageSource? = nil
+  var trailingText: String? = nil
+  var accessory: WireListAccessory
+  var value: Bool
+  var enabled: Bool
+  var tappable: Bool
+  var destructive: Bool
+  /// From 0 to 1. Below 0 is indeterminate.
+  var progress: Double? = nil
+  var menu: [WireMenuItem]
+  /// What a field starts with. Native owns the text from then on.
+  var text: String? = nil
+  var autofocus: Bool
+  var options: [String]
+  var selectedIndex: Int64
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> WireSheetItem? {
+    let id = pigeonVar_list[0] as! String
+    let kind = pigeonVar_list[1] as! WireSheetItemKind
+    let title = pigeonVar_list[2] as! String
+    let subtitle: String? = nilOrValue(pigeonVar_list[3])
+    let icon: WireIconToken? = nilOrValue(pigeonVar_list[4])
+    let image: WireImageSource? = nilOrValue(pigeonVar_list[5])
+    let trailingText: String? = nilOrValue(pigeonVar_list[6])
+    let accessory = pigeonVar_list[7] as! WireListAccessory
+    let value = pigeonVar_list[8] as! Bool
+    let enabled = pigeonVar_list[9] as! Bool
+    let tappable = pigeonVar_list[10] as! Bool
+    let destructive = pigeonVar_list[11] as! Bool
+    let progress: Double? = nilOrValue(pigeonVar_list[12])
+    let menu = pigeonVar_list[13] as! [WireMenuItem]
+    let text: String? = nilOrValue(pigeonVar_list[14])
+    let autofocus = pigeonVar_list[15] as! Bool
+    let options = pigeonVar_list[16] as! [String]
+    let selectedIndex = pigeonVar_list[17] as! Int64
+
+    return WireSheetItem(
+      id: id,
+      kind: kind,
+      title: title,
+      subtitle: subtitle,
+      icon: icon,
+      image: image,
+      trailingText: trailingText,
+      accessory: accessory,
+      value: value,
+      enabled: enabled,
+      tappable: tappable,
+      destructive: destructive,
+      progress: progress,
+      menu: menu,
+      text: text,
+      autofocus: autofocus,
+      options: options,
+      selectedIndex: selectedIndex
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      id,
+      kind,
+      title,
+      subtitle,
+      icon,
+      image,
+      trailingText,
+      accessory,
+      value,
+      enabled,
+      tappable,
+      destructive,
+      progress,
+      menu,
+      text,
+      autofocus,
+      options,
+      selectedIndex,
+    ]
+  }
+  static func == (lhs: WireSheetItem, rhs: WireSheetItem) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.id, rhs.id) && MessagesPigeonInternal.deepEquals(lhs.kind, rhs.kind) && MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.subtitle, rhs.subtitle) && MessagesPigeonInternal.deepEquals(lhs.icon, rhs.icon) && MessagesPigeonInternal.deepEquals(lhs.image, rhs.image) && MessagesPigeonInternal.deepEquals(lhs.trailingText, rhs.trailingText) && MessagesPigeonInternal.deepEquals(lhs.accessory, rhs.accessory) && MessagesPigeonInternal.deepEquals(lhs.value, rhs.value) && MessagesPigeonInternal.deepEquals(lhs.enabled, rhs.enabled) && MessagesPigeonInternal.deepEquals(lhs.tappable, rhs.tappable) && MessagesPigeonInternal.deepEquals(lhs.destructive, rhs.destructive) && MessagesPigeonInternal.deepEquals(lhs.progress, rhs.progress) && MessagesPigeonInternal.deepEquals(lhs.menu, rhs.menu) && MessagesPigeonInternal.deepEquals(lhs.text, rhs.text) && MessagesPigeonInternal.deepEquals(lhs.autofocus, rhs.autofocus) && MessagesPigeonInternal.deepEquals(lhs.options, rhs.options) && MessagesPigeonInternal.deepEquals(lhs.selectedIndex, rhs.selectedIndex)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("WireSheetItem")
+    MessagesPigeonInternal.deepHash(value: id, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: kind, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: title, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: subtitle, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: icon, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: image, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: trailingText, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: accessory, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: value, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: enabled, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: tappable, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: destructive, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: progress, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: menu, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: text, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: autofocus, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: options, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: selectedIndex, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "WireSheetItem(id: \(String(describing: id)), kind: \(String(describing: kind)), title: \(String(describing: title)), subtitle: \(String(describing: subtitle)), icon: \(String(describing: icon)), image: \(String(describing: image)), trailingText: \(String(describing: trailingText)), accessory: \(String(describing: accessory)), value: \(String(describing: value)), enabled: \(String(describing: enabled)), tappable: \(String(describing: tappable)), destructive: \(String(describing: destructive)), progress: \(String(describing: progress)), menu: \(String(describing: menu)), text: \(String(describing: text)), autofocus: \(String(describing: autofocus)), options: \(String(describing: options)), selectedIndex: \(String(describing: selectedIndex)))"
+  }
+}
+
+/// Generated class from Pigeon that represents data sent in messages.
+struct WireSheetSection: Hashable, CustomStringConvertible {
+  var header: String? = nil
+  var footer: String? = nil
+  var items: [WireSheetItem]
+  /// Whether several checkmark rows can be on at once.
+  var multiple: Bool
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> WireSheetSection? {
+    let header: String? = nilOrValue(pigeonVar_list[0])
+    let footer: String? = nilOrValue(pigeonVar_list[1])
+    let items = pigeonVar_list[2] as! [WireSheetItem]
+    let multiple = pigeonVar_list[3] as! Bool
+
+    return WireSheetSection(
+      header: header,
+      footer: footer,
+      items: items,
+      multiple: multiple
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      header,
+      footer,
+      items,
+      multiple,
+    ]
+  }
+  static func == (lhs: WireSheetSection, rhs: WireSheetSection) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.header, rhs.header) && MessagesPigeonInternal.deepEquals(lhs.footer, rhs.footer) && MessagesPigeonInternal.deepEquals(lhs.items, rhs.items) && MessagesPigeonInternal.deepEquals(lhs.multiple, rhs.multiple)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("WireSheetSection")
+    MessagesPigeonInternal.deepHash(value: header, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: footer, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: items, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: multiple, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "WireSheetSection(header: \(String(describing: header)), footer: \(String(describing: footer)), items: \(String(describing: items)), multiple: \(String(describing: multiple)))"
+  }
+}
+
+/// A system sheet with native content, presented while its view exists.
+///
+/// Generated class from Pigeon that represents data sent in messages.
+struct WireSheetProps: WireComponentProps, Hashable, CustomStringConvertible {
+  var title: String
+  var subtitle: String? = nil
+  var showsBack: Bool
+  /// Changes when the sheet shows another step, which starts at its top.
+  var page: Int64
+  var sections: [WireSheetSection]
+  var buttonLabel: String? = nil
+  var buttonIcon: WireIconToken? = nil
+  var buttonEnabled: Bool
+  var buttonNote: String? = nil
+  var detents: [WireSheetDetent]
+  var dismissible: Bool
+  var closeLabel: String
+  var backLabel: String
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> WireSheetProps? {
+    let title = pigeonVar_list[0] as! String
+    let subtitle: String? = nilOrValue(pigeonVar_list[1])
+    let showsBack = pigeonVar_list[2] as! Bool
+    let page = pigeonVar_list[3] as! Int64
+    let sections = pigeonVar_list[4] as! [WireSheetSection]
+    let buttonLabel: String? = nilOrValue(pigeonVar_list[5])
+    let buttonIcon: WireIconToken? = nilOrValue(pigeonVar_list[6])
+    let buttonEnabled = pigeonVar_list[7] as! Bool
+    let buttonNote: String? = nilOrValue(pigeonVar_list[8])
+    let detents = pigeonVar_list[9] as! [WireSheetDetent]
+    let dismissible = pigeonVar_list[10] as! Bool
+    let closeLabel = pigeonVar_list[11] as! String
+    let backLabel = pigeonVar_list[12] as! String
+
+    return WireSheetProps(
+      title: title,
+      subtitle: subtitle,
+      showsBack: showsBack,
+      page: page,
+      sections: sections,
+      buttonLabel: buttonLabel,
+      buttonIcon: buttonIcon,
+      buttonEnabled: buttonEnabled,
+      buttonNote: buttonNote,
+      detents: detents,
+      dismissible: dismissible,
+      closeLabel: closeLabel,
+      backLabel: backLabel
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      title,
+      subtitle,
+      showsBack,
+      page,
+      sections,
+      buttonLabel,
+      buttonIcon,
+      buttonEnabled,
+      buttonNote,
+      detents,
+      dismissible,
+      closeLabel,
+      backLabel,
+    ]
+  }
+  static func == (lhs: WireSheetProps, rhs: WireSheetProps) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.title, rhs.title) && MessagesPigeonInternal.deepEquals(lhs.subtitle, rhs.subtitle) && MessagesPigeonInternal.deepEquals(lhs.showsBack, rhs.showsBack) && MessagesPigeonInternal.deepEquals(lhs.page, rhs.page) && MessagesPigeonInternal.deepEquals(lhs.sections, rhs.sections) && MessagesPigeonInternal.deepEquals(lhs.buttonLabel, rhs.buttonLabel) && MessagesPigeonInternal.deepEquals(lhs.buttonIcon, rhs.buttonIcon) && MessagesPigeonInternal.deepEquals(lhs.buttonEnabled, rhs.buttonEnabled) && MessagesPigeonInternal.deepEquals(lhs.buttonNote, rhs.buttonNote) && MessagesPigeonInternal.deepEquals(lhs.detents, rhs.detents) && MessagesPigeonInternal.deepEquals(lhs.dismissible, rhs.dismissible) && MessagesPigeonInternal.deepEquals(lhs.closeLabel, rhs.closeLabel) && MessagesPigeonInternal.deepEquals(lhs.backLabel, rhs.backLabel)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("WireSheetProps")
+    MessagesPigeonInternal.deepHash(value: title, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: subtitle, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: showsBack, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: page, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: sections, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: buttonLabel, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: buttonIcon, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: buttonEnabled, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: buttonNote, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: detents, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: dismissible, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: closeLabel, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: backLabel, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "WireSheetProps(title: \(String(describing: title)), subtitle: \(String(describing: subtitle)), showsBack: \(String(describing: showsBack)), page: \(String(describing: page)), sections: \(String(describing: sections)), buttonLabel: \(String(describing: buttonLabel)), buttonIcon: \(String(describing: buttonIcon)), buttonEnabled: \(String(describing: buttonEnabled)), buttonNote: \(String(describing: buttonNote)), detents: \(String(describing: detents)), dismissible: \(String(describing: dismissible)), closeLabel: \(String(describing: closeLabel)), backLabel: \(String(describing: backLabel)))"
+  }
+}
+
 /// Full state of one native view instance: identity, revision, and everything
 /// components share, plus the component's own [props].
 ///
@@ -3818,6 +4121,61 @@ struct WireDateEvent: WireEventPayload, Hashable, CustomStringConvertible {
 
   public var description: String {
     return "WireDateEvent(startMs: \(String(describing: startMs)), endMs: \(String(describing: endMs)))"
+  }
+}
+
+/// Generated class from Pigeon that represents data sent in messages.
+struct WireSheetEvent: WireEventPayload, Hashable, CustomStringConvertible {
+  var action: WireSheetAction
+  var itemId: String? = nil
+  var index: Int64? = nil
+  var value: Bool? = nil
+  var text: String? = nil
+
+
+  // swift-format-ignore: AlwaysUseLowerCamelCase
+  static func fromList(_ pigeonVar_list: [Any?]) -> WireSheetEvent? {
+    let action = pigeonVar_list[0] as! WireSheetAction
+    let itemId: String? = nilOrValue(pigeonVar_list[1])
+    let index: Int64? = nilOrValue(pigeonVar_list[2])
+    let value: Bool? = nilOrValue(pigeonVar_list[3])
+    let text: String? = nilOrValue(pigeonVar_list[4])
+
+    return WireSheetEvent(
+      action: action,
+      itemId: itemId,
+      index: index,
+      value: value,
+      text: text
+    )
+  }
+  func toList() -> [Any?] {
+    return [
+      action,
+      itemId,
+      index,
+      value,
+      text,
+    ]
+  }
+  static func == (lhs: WireSheetEvent, rhs: WireSheetEvent) -> Bool {
+    if Swift.type(of: lhs) != Swift.type(of: rhs) {
+      return false
+    }
+    return MessagesPigeonInternal.deepEquals(lhs.action, rhs.action) && MessagesPigeonInternal.deepEquals(lhs.itemId, rhs.itemId) && MessagesPigeonInternal.deepEquals(lhs.index, rhs.index) && MessagesPigeonInternal.deepEquals(lhs.value, rhs.value) && MessagesPigeonInternal.deepEquals(lhs.text, rhs.text)
+  }
+
+  func hash(into hasher: inout Hasher) {
+    hasher.combine("WireSheetEvent")
+    MessagesPigeonInternal.deepHash(value: action, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: itemId, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: index, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: value, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: text, hasher: &hasher)
+  }
+
+  public var description: String {
+    return "WireSheetEvent(action: \(String(describing: action)), itemId: \(String(describing: itemId)), index: \(String(describing: index)), value: \(String(describing: value)), text: \(String(describing: text)))"
   }
 }
 
@@ -4403,122 +4761,148 @@ private class MessagesPigeonCodecReader: FlutterStandardReader {
     case 178:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return WireChangePhase(rawValue: enumResultAsInt)
+        return WireSheetItemKind(rawValue: enumResultAsInt)
       }
       return nil
     case 179:
-      return WireCapabilities.fromList(self.readValue() as! [Any?])
+      let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
+      if let enumResultAsInt = enumResultAsInt {
+        return WireSheetDetent(rawValue: enumResultAsInt)
+      }
+      return nil
     case 180:
-      return WireEdgeInsets.fromList(self.readValue() as! [Any?])
+      let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
+      if let enumResultAsInt = enumResultAsInt {
+        return WireChangePhase(rawValue: enumResultAsInt)
+      }
+      return nil
     case 181:
-      return WireLiquidGlassConfig.fromList(self.readValue() as! [Any?])
+      let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
+      if let enumResultAsInt = enumResultAsInt {
+        return WireSheetAction(rawValue: enumResultAsInt)
+      }
+      return nil
     case 182:
-      return WireIosButtonOptions.fromList(self.readValue() as! [Any?])
+      return WireCapabilities.fromList(self.readValue() as! [Any?])
     case 183:
-      return WireAndroidButtonColors.fromList(self.readValue() as! [Any?])
+      return WireEdgeInsets.fromList(self.readValue() as! [Any?])
     case 184:
-      return WireAndroidButtonElevation.fromList(self.readValue() as! [Any?])
+      return WireLiquidGlassConfig.fromList(self.readValue() as! [Any?])
     case 185:
-      return WireAndroidBorderStroke.fromList(self.readValue() as! [Any?])
+      return WireIosButtonOptions.fromList(self.readValue() as! [Any?])
     case 186:
-      return WireAndroidButtonOptions.fromList(self.readValue() as! [Any?])
+      return WireAndroidButtonColors.fromList(self.readValue() as! [Any?])
     case 187:
-      return WireThemeContext.fromList(self.readValue() as! [Any?])
+      return WireAndroidButtonElevation.fromList(self.readValue() as! [Any?])
     case 188:
-      return WireButtonProps.fromList(self.readValue() as! [Any?])
+      return WireAndroidBorderStroke.fromList(self.readValue() as! [Any?])
     case 189:
-      return WireTextProps.fromList(self.readValue() as! [Any?])
+      return WireAndroidButtonOptions.fromList(self.readValue() as! [Any?])
     case 190:
-      return WireIconProps.fromList(self.readValue() as! [Any?])
+      return WireThemeContext.fromList(self.readValue() as! [Any?])
     case 191:
-      return WireDividerProps.fromList(self.readValue() as! [Any?])
+      return WireButtonProps.fromList(self.readValue() as! [Any?])
     case 192:
-      return WireSurfaceProps.fromList(self.readValue() as! [Any?])
+      return WireTextProps.fromList(self.readValue() as! [Any?])
     case 193:
-      return WireItem.fromList(self.readValue() as! [Any?])
+      return WireIconProps.fromList(self.readValue() as! [Any?])
     case 194:
-      return WireAppBarProps.fromList(self.readValue() as! [Any?])
+      return WireDividerProps.fromList(self.readValue() as! [Any?])
     case 195:
-      return WireDestinationsProps.fromList(self.readValue() as! [Any?])
+      return WireSurfaceProps.fromList(self.readValue() as! [Any?])
     case 196:
-      return WireToolbarProps.fromList(self.readValue() as! [Any?])
+      return WireItem.fromList(self.readValue() as! [Any?])
     case 197:
-      return WireListRow.fromList(self.readValue() as! [Any?])
+      return WireAppBarProps.fromList(self.readValue() as! [Any?])
     case 198:
-      return WireListSectionProps.fromList(self.readValue() as! [Any?])
+      return WireDestinationsProps.fromList(self.readValue() as! [Any?])
     case 199:
-      return WireToggleProps.fromList(self.readValue() as! [Any?])
+      return WireToolbarProps.fromList(self.readValue() as! [Any?])
     case 200:
-      return WireChipProps.fromList(self.readValue() as! [Any?])
+      return WireListRow.fromList(self.readValue() as! [Any?])
     case 201:
-      return WireIconButtonProps.fromList(self.readValue() as! [Any?])
+      return WireListSectionProps.fromList(self.readValue() as! [Any?])
     case 202:
-      return WireSliderProps.fromList(self.readValue() as! [Any?])
+      return WireToggleProps.fromList(self.readValue() as! [Any?])
     case 203:
-      return WireStepperProps.fromList(self.readValue() as! [Any?])
+      return WireChipProps.fromList(self.readValue() as! [Any?])
     case 204:
-      return WirePickerProps.fromList(self.readValue() as! [Any?])
+      return WireIconButtonProps.fromList(self.readValue() as! [Any?])
     case 205:
-      return WireButtonGroupProps.fromList(self.readValue() as! [Any?])
+      return WireSliderProps.fromList(self.readValue() as! [Any?])
     case 206:
-      return WireMenuItem.fromList(self.readValue() as! [Any?])
+      return WireStepperProps.fromList(self.readValue() as! [Any?])
     case 207:
-      return WireMenuProps.fromList(self.readValue() as! [Any?])
+      return WirePickerProps.fromList(self.readValue() as! [Any?])
     case 208:
-      return WireFabProps.fromList(self.readValue() as! [Any?])
+      return WireButtonGroupProps.fromList(self.readValue() as! [Any?])
     case 209:
-      return WireTextFieldProps.fromList(self.readValue() as! [Any?])
+      return WireMenuItem.fromList(self.readValue() as! [Any?])
     case 210:
-      return WireDateProps.fromList(self.readValue() as! [Any?])
+      return WireMenuProps.fromList(self.readValue() as! [Any?])
     case 211:
-      return WireProgressProps.fromList(self.readValue() as! [Any?])
+      return WireFabProps.fromList(self.readValue() as! [Any?])
     case 212:
-      return WireBadgeProps.fromList(self.readValue() as! [Any?])
+      return WireTextFieldProps.fromList(self.readValue() as! [Any?])
     case 213:
-      return WireBannerProps.fromList(self.readValue() as! [Any?])
+      return WireDateProps.fromList(self.readValue() as! [Any?])
     case 214:
-      return WireTextSpan.fromList(self.readValue() as! [Any?])
+      return WireProgressProps.fromList(self.readValue() as! [Any?])
     case 215:
-      return WireRichTextProps.fromList(self.readValue() as! [Any?])
+      return WireBadgeProps.fromList(self.readValue() as! [Any?])
     case 216:
-      return WireImageSource.fromList(self.readValue() as! [Any?])
+      return WireBannerProps.fromList(self.readValue() as! [Any?])
     case 217:
-      return WireImageProps.fromList(self.readValue() as! [Any?])
+      return WireTextSpan.fromList(self.readValue() as! [Any?])
     case 218:
-      return WireCarouselItem.fromList(self.readValue() as! [Any?])
+      return WireRichTextProps.fromList(self.readValue() as! [Any?])
     case 219:
-      return WireCarouselProps.fromList(self.readValue() as! [Any?])
+      return WireImageSource.fromList(self.readValue() as! [Any?])
     case 220:
-      return WireDialogProps.fromList(self.readValue() as! [Any?])
+      return WireImageProps.fromList(self.readValue() as! [Any?])
     case 221:
-      return WireViewConfig.fromList(self.readValue() as! [Any?])
+      return WireCarouselItem.fromList(self.readValue() as! [Any?])
     case 222:
-      return WirePressedEvent.fromList(self.readValue() as! [Any?])
+      return WireCarouselProps.fromList(self.readValue() as! [Any?])
     case 223:
-      return WireItemPressedEvent.fromList(self.readValue() as! [Any?])
+      return WireDialogProps.fromList(self.readValue() as! [Any?])
     case 224:
-      return WireItemToggledEvent.fromList(self.readValue() as! [Any?])
+      return WireSheetItem.fromList(self.readValue() as! [Any?])
     case 225:
-      return WireToggledEvent.fromList(self.readValue() as! [Any?])
+      return WireSheetSection.fromList(self.readValue() as! [Any?])
     case 226:
-      return WireRangeEvent.fromList(self.readValue() as! [Any?])
+      return WireSheetProps.fromList(self.readValue() as! [Any?])
     case 227:
-      return WireTextChangedEvent.fromList(self.readValue() as! [Any?])
+      return WireViewConfig.fromList(self.readValue() as! [Any?])
     case 228:
-      return WireTextSubmittedEvent.fromList(self.readValue() as! [Any?])
+      return WirePressedEvent.fromList(self.readValue() as! [Any?])
     case 229:
-      return WireFocusEvent.fromList(self.readValue() as! [Any?])
+      return WireItemPressedEvent.fromList(self.readValue() as! [Any?])
     case 230:
-      return WireDateEvent.fromList(self.readValue() as! [Any?])
+      return WireItemToggledEvent.fromList(self.readValue() as! [Any?])
     case 231:
-      return WireImageEvent.fromList(self.readValue() as! [Any?])
+      return WireToggledEvent.fromList(self.readValue() as! [Any?])
     case 232:
-      return WireViewEvent.fromList(self.readValue() as! [Any?])
+      return WireRangeEvent.fromList(self.readValue() as! [Any?])
     case 233:
-      return WireApplyResult.fromList(self.readValue() as! [Any?])
+      return WireTextChangedEvent.fromList(self.readValue() as! [Any?])
     case 234:
-      return WireDiagnostic.fromList(self.readValue() as! [Any?])
+      return WireTextSubmittedEvent.fromList(self.readValue() as! [Any?])
     case 235:
+      return WireFocusEvent.fromList(self.readValue() as! [Any?])
+    case 236:
+      return WireDateEvent.fromList(self.readValue() as! [Any?])
+    case 237:
+      return WireSheetEvent.fromList(self.readValue() as! [Any?])
+    case 238:
+      return WireImageEvent.fromList(self.readValue() as! [Any?])
+    case 239:
+      return WireViewEvent.fromList(self.readValue() as! [Any?])
+    case 240:
+      return WireApplyResult.fromList(self.readValue() as! [Any?])
+    case 241:
+      return WireDiagnostic.fromList(self.readValue() as! [Any?])
+    case 242:
       return WireColors.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
@@ -4675,179 +5059,200 @@ private class MessagesPigeonCodecWriter: FlutterStandardWriter {
     } else if let value = value as? WireDialogKind {
       super.writeByte(177)
       super.writeValue(value.rawValue)
-    } else if let value = value as? WireChangePhase {
+    } else if let value = value as? WireSheetItemKind {
       super.writeByte(178)
       super.writeValue(value.rawValue)
-    } else if let value = value as? WireCapabilities {
+    } else if let value = value as? WireSheetDetent {
       super.writeByte(179)
-      super.writeValue(value.toList())
-    } else if let value = value as? WireEdgeInsets {
+      super.writeValue(value.rawValue)
+    } else if let value = value as? WireChangePhase {
       super.writeByte(180)
-      super.writeValue(value.toList())
-    } else if let value = value as? WireLiquidGlassConfig {
+      super.writeValue(value.rawValue)
+    } else if let value = value as? WireSheetAction {
       super.writeByte(181)
-      super.writeValue(value.toList())
-    } else if let value = value as? WireIosButtonOptions {
+      super.writeValue(value.rawValue)
+    } else if let value = value as? WireCapabilities {
       super.writeByte(182)
       super.writeValue(value.toList())
-    } else if let value = value as? WireAndroidButtonColors {
+    } else if let value = value as? WireEdgeInsets {
       super.writeByte(183)
       super.writeValue(value.toList())
-    } else if let value = value as? WireAndroidButtonElevation {
+    } else if let value = value as? WireLiquidGlassConfig {
       super.writeByte(184)
       super.writeValue(value.toList())
-    } else if let value = value as? WireAndroidBorderStroke {
+    } else if let value = value as? WireIosButtonOptions {
       super.writeByte(185)
       super.writeValue(value.toList())
-    } else if let value = value as? WireAndroidButtonOptions {
+    } else if let value = value as? WireAndroidButtonColors {
       super.writeByte(186)
       super.writeValue(value.toList())
-    } else if let value = value as? WireThemeContext {
+    } else if let value = value as? WireAndroidButtonElevation {
       super.writeByte(187)
       super.writeValue(value.toList())
-    } else if let value = value as? WireButtonProps {
+    } else if let value = value as? WireAndroidBorderStroke {
       super.writeByte(188)
       super.writeValue(value.toList())
-    } else if let value = value as? WireTextProps {
+    } else if let value = value as? WireAndroidButtonOptions {
       super.writeByte(189)
       super.writeValue(value.toList())
-    } else if let value = value as? WireIconProps {
+    } else if let value = value as? WireThemeContext {
       super.writeByte(190)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDividerProps {
+    } else if let value = value as? WireButtonProps {
       super.writeByte(191)
       super.writeValue(value.toList())
-    } else if let value = value as? WireSurfaceProps {
+    } else if let value = value as? WireTextProps {
       super.writeByte(192)
       super.writeValue(value.toList())
-    } else if let value = value as? WireItem {
+    } else if let value = value as? WireIconProps {
       super.writeByte(193)
       super.writeValue(value.toList())
-    } else if let value = value as? WireAppBarProps {
+    } else if let value = value as? WireDividerProps {
       super.writeByte(194)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDestinationsProps {
+    } else if let value = value as? WireSurfaceProps {
       super.writeByte(195)
       super.writeValue(value.toList())
-    } else if let value = value as? WireToolbarProps {
+    } else if let value = value as? WireItem {
       super.writeByte(196)
       super.writeValue(value.toList())
-    } else if let value = value as? WireListRow {
+    } else if let value = value as? WireAppBarProps {
       super.writeByte(197)
       super.writeValue(value.toList())
-    } else if let value = value as? WireListSectionProps {
+    } else if let value = value as? WireDestinationsProps {
       super.writeByte(198)
       super.writeValue(value.toList())
-    } else if let value = value as? WireToggleProps {
+    } else if let value = value as? WireToolbarProps {
       super.writeByte(199)
       super.writeValue(value.toList())
-    } else if let value = value as? WireChipProps {
+    } else if let value = value as? WireListRow {
       super.writeByte(200)
       super.writeValue(value.toList())
-    } else if let value = value as? WireIconButtonProps {
+    } else if let value = value as? WireListSectionProps {
       super.writeByte(201)
       super.writeValue(value.toList())
-    } else if let value = value as? WireSliderProps {
+    } else if let value = value as? WireToggleProps {
       super.writeByte(202)
       super.writeValue(value.toList())
-    } else if let value = value as? WireStepperProps {
+    } else if let value = value as? WireChipProps {
       super.writeByte(203)
       super.writeValue(value.toList())
-    } else if let value = value as? WirePickerProps {
+    } else if let value = value as? WireIconButtonProps {
       super.writeByte(204)
       super.writeValue(value.toList())
-    } else if let value = value as? WireButtonGroupProps {
+    } else if let value = value as? WireSliderProps {
       super.writeByte(205)
       super.writeValue(value.toList())
-    } else if let value = value as? WireMenuItem {
+    } else if let value = value as? WireStepperProps {
       super.writeByte(206)
       super.writeValue(value.toList())
-    } else if let value = value as? WireMenuProps {
+    } else if let value = value as? WirePickerProps {
       super.writeByte(207)
       super.writeValue(value.toList())
-    } else if let value = value as? WireFabProps {
+    } else if let value = value as? WireButtonGroupProps {
       super.writeByte(208)
       super.writeValue(value.toList())
-    } else if let value = value as? WireTextFieldProps {
+    } else if let value = value as? WireMenuItem {
       super.writeByte(209)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDateProps {
+    } else if let value = value as? WireMenuProps {
       super.writeByte(210)
       super.writeValue(value.toList())
-    } else if let value = value as? WireProgressProps {
+    } else if let value = value as? WireFabProps {
       super.writeByte(211)
       super.writeValue(value.toList())
-    } else if let value = value as? WireBadgeProps {
+    } else if let value = value as? WireTextFieldProps {
       super.writeByte(212)
       super.writeValue(value.toList())
-    } else if let value = value as? WireBannerProps {
+    } else if let value = value as? WireDateProps {
       super.writeByte(213)
       super.writeValue(value.toList())
-    } else if let value = value as? WireTextSpan {
+    } else if let value = value as? WireProgressProps {
       super.writeByte(214)
       super.writeValue(value.toList())
-    } else if let value = value as? WireRichTextProps {
+    } else if let value = value as? WireBadgeProps {
       super.writeByte(215)
       super.writeValue(value.toList())
-    } else if let value = value as? WireImageSource {
+    } else if let value = value as? WireBannerProps {
       super.writeByte(216)
       super.writeValue(value.toList())
-    } else if let value = value as? WireImageProps {
+    } else if let value = value as? WireTextSpan {
       super.writeByte(217)
       super.writeValue(value.toList())
-    } else if let value = value as? WireCarouselItem {
+    } else if let value = value as? WireRichTextProps {
       super.writeByte(218)
       super.writeValue(value.toList())
-    } else if let value = value as? WireCarouselProps {
+    } else if let value = value as? WireImageSource {
       super.writeByte(219)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDialogProps {
+    } else if let value = value as? WireImageProps {
       super.writeByte(220)
       super.writeValue(value.toList())
-    } else if let value = value as? WireViewConfig {
+    } else if let value = value as? WireCarouselItem {
       super.writeByte(221)
       super.writeValue(value.toList())
-    } else if let value = value as? WirePressedEvent {
+    } else if let value = value as? WireCarouselProps {
       super.writeByte(222)
       super.writeValue(value.toList())
-    } else if let value = value as? WireItemPressedEvent {
+    } else if let value = value as? WireDialogProps {
       super.writeByte(223)
       super.writeValue(value.toList())
-    } else if let value = value as? WireItemToggledEvent {
+    } else if let value = value as? WireSheetItem {
       super.writeByte(224)
       super.writeValue(value.toList())
-    } else if let value = value as? WireToggledEvent {
+    } else if let value = value as? WireSheetSection {
       super.writeByte(225)
       super.writeValue(value.toList())
-    } else if let value = value as? WireRangeEvent {
+    } else if let value = value as? WireSheetProps {
       super.writeByte(226)
       super.writeValue(value.toList())
-    } else if let value = value as? WireTextChangedEvent {
+    } else if let value = value as? WireViewConfig {
       super.writeByte(227)
       super.writeValue(value.toList())
-    } else if let value = value as? WireTextSubmittedEvent {
+    } else if let value = value as? WirePressedEvent {
       super.writeByte(228)
       super.writeValue(value.toList())
-    } else if let value = value as? WireFocusEvent {
+    } else if let value = value as? WireItemPressedEvent {
       super.writeByte(229)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDateEvent {
+    } else if let value = value as? WireItemToggledEvent {
       super.writeByte(230)
       super.writeValue(value.toList())
-    } else if let value = value as? WireImageEvent {
+    } else if let value = value as? WireToggledEvent {
       super.writeByte(231)
       super.writeValue(value.toList())
-    } else if let value = value as? WireViewEvent {
+    } else if let value = value as? WireRangeEvent {
       super.writeByte(232)
       super.writeValue(value.toList())
-    } else if let value = value as? WireApplyResult {
+    } else if let value = value as? WireTextChangedEvent {
       super.writeByte(233)
       super.writeValue(value.toList())
-    } else if let value = value as? WireDiagnostic {
+    } else if let value = value as? WireTextSubmittedEvent {
       super.writeByte(234)
       super.writeValue(value.toList())
-    } else if let value = value as? WireColors {
+    } else if let value = value as? WireFocusEvent {
       super.writeByte(235)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireDateEvent {
+      super.writeByte(236)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireSheetEvent {
+      super.writeByte(237)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireImageEvent {
+      super.writeByte(238)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireViewEvent {
+      super.writeByte(239)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireApplyResult {
+      super.writeByte(240)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireDiagnostic {
+      super.writeByte(241)
+      super.writeValue(value.toList())
+    } else if let value = value as? WireColors {
+      super.writeByte(242)
       super.writeValue(value.toList())
     } else {
       super.writeValue(value)

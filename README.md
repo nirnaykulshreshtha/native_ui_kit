@@ -187,7 +187,10 @@ final delete = await showNativeDialog<bool>(
 );
 ```
 
-There are also `showNativeActionSheet`, `showNativeBottomSheet`,
+`showNativeSheet` opens the system's own sheet with native rows, fields, and steps.
+`showNativeBottomSheet` puts Flutter widgets on a native sheet surface.
+
+There are also `showNativeActionSheet`, `showNativeMenu`,
 `showNativePopover`, `showNativeSnackbar`, and the context menu and tooltip
 widgets.
 

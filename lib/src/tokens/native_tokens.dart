@@ -123,6 +123,21 @@ enum NativeIconToken {
 
   /// Outlined heart icon.
   favoriteOutline,
+
+  /// Download icon.
+  download,
+
+  /// Pause media icon.
+  pause,
+
+  /// Stop icon.
+  stop,
+
+  /// Music note icon.
+  music,
+
+  /// Film / video icon.
+  video,
 }
 
 /// Position of an icon relative to the label inside a button.

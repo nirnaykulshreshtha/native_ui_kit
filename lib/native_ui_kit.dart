@@ -71,6 +71,7 @@ export 'src/widgets/inputs/native_text_field.dart';
 export 'src/widgets/navigation/native_page_route.dart';
 export 'src/widgets/overlays/native_dialogs.dart';
 export 'src/widgets/overlays/native_messages.dart';
+export 'src/widgets/overlays/native_sheet.dart';
 export 'src/widgets/overlays/native_sheets.dart' hide AnchoredLayout;
 export 'src/widgets/selection/native_date_pickers.dart';
 export 'src/widgets/selection/native_selection.dart';

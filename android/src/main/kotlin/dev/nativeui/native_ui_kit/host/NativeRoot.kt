@@ -84,7 +84,8 @@ internal fun NativeRoot(viewState: NativeViewState) {
                     }
                     is WireCarouselProps ->
                         NativeCarouselContent(config, props, viewState.images, viewState::pressItem)
-                    is WireDialogProps -> NativeDialogContent(config, props, viewState::pressItem)
+                    // `NativePresentations` shows these without a platform view.
+                    is WireDialogProps, is WireSheetProps -> Unit
                 }
             },
         ) { measurables, constraints ->

@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -73,7 +74,7 @@ internal fun NativeListSectionContent(
 }
 
 /** A radio button leads a choice row, unless the row's own icon is already there. */
-private fun leadingSlot(row: WireListRow): (@Composable () -> Unit)? {
+internal fun leadingSlot(row: WireListRow): (@Composable () -> Unit)? {
     val icon = row.icon
     return when {
         icon != null -> ({ Icon(icon.toImageVector(), contentDescription = null) })
@@ -86,7 +87,7 @@ private fun leadingSlot(row: WireListRow): (@Composable () -> Unit)? {
  * Values, switches, and radio buttons. A disclosure row has no chevron, because
  * Android lists do not mark rows that open something.
  */
-private fun trailingSlot(row: WireListRow): (@Composable () -> Unit)? {
+internal fun trailingSlot(row: WireListRow): (@Composable () -> Unit)? {
     val toggle = row.accessory == WireListAccessory.TOGGLE
     val radio = row.accessory == WireListAccessory.CHECKMARK && row.icon != null
     if (row.trailingText == null && !toggle && !radio) return null
@@ -104,22 +105,26 @@ private fun trailingSlot(row: WireListRow): (@Composable () -> Unit)? {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SegmentedRow(
+internal fun SegmentedRow(
     row: WireListRow,
     index: Int,
     count: Int,
     onPress: () -> Unit,
+    container: Color = MaterialTheme.colorScheme.surfaceContainer,
+    leading: (@Composable () -> Unit)? = leadingSlot(row),
+    trailing: (@Composable () -> Unit)? = trailingSlot(row),
+    supporting: (@Composable () -> Unit)? = row.subtitle?.let { { Text(it) } },
+    choiceRole: Role = Role.RadioButton,
     onToggle: (Boolean) -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val shapes = ListItemDefaults.segmentedShapes(index, count)
     val tint = if (row.destructive) scheme.error else row.iconColorArgb?.toComposeColor()
-    val base = ListItemDefaults.segmentedColors(containerColor = scheme.surfaceContainer)
+    val base = ListItemDefaults.segmentedColors(containerColor = container)
     val colors = base.copy(
         contentColor = if (row.destructive) scheme.error else base.contentColor,
         leadingContentColor = tint ?: base.leadingContentColor,
     )
-    val supporting: (@Composable () -> Unit)? = row.subtitle?.let { { Text(it) } }
     val content: @Composable () -> Unit = { Text(row.title) }
     when {
         row.accessory == WireListAccessory.TOGGLE -> SegmentedListItem(
@@ -129,8 +134,8 @@ private fun SegmentedRow(
             // TalkBack reads the whole row as one switch.
             modifier = Modifier.semantics { role = Role.Switch },
             enabled = row.enabled,
-            leadingContent = leadingSlot(row),
-            trailingContent = trailingSlot(row),
+            leadingContent = leading,
+            trailingContent = trailing,
             supportingContent = supporting,
             colors = colors,
             content = content,
@@ -139,10 +144,10 @@ private fun SegmentedRow(
             selected = row.value,
             onClick = onPress,
             shapes = shapes,
-            modifier = Modifier.semantics { role = Role.RadioButton },
+            modifier = Modifier.semantics { role = choiceRole },
             enabled = row.enabled,
-            leadingContent = leadingSlot(row),
-            trailingContent = trailingSlot(row),
+            leadingContent = leading,
+            trailingContent = trailing,
             supportingContent = supporting,
             colors = colors,
             content = content,
@@ -151,8 +156,8 @@ private fun SegmentedRow(
             onClick = onPress,
             shapes = shapes,
             enabled = row.enabled,
-            leadingContent = leadingSlot(row),
-            trailingContent = trailingSlot(row),
+            leadingContent = leading,
+            trailingContent = trailing,
             supportingContent = supporting,
             colors = colors,
             content = content,
@@ -160,8 +165,8 @@ private fun SegmentedRow(
         else -> SegmentedListItem(
             shapes = shapes,
             modifier = Modifier.alpha(if (row.enabled) 1f else 0.38f),
-            leadingContent = leadingSlot(row),
-            trailingContent = trailingSlot(row),
+            leadingContent = leading,
+            trailingContent = trailing,
             supportingContent = supporting,
             colors = colors,
             content = content,

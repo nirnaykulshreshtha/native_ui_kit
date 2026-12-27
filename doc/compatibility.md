@@ -17,7 +17,7 @@
 Use `NativeUiCapabilities.query()` to inspect the active renderer at runtime:
 
 - `backend`: `compose`, `swiftui`, `fake`, or `unsupported`
-- `protocolMajor` / `protocolMinor`: Typed Pigeon protocol version (`2.0`)
+- `protocolMajor` / `protocolMinor`: Typed Pigeon protocol version (`2.1`)
 - `supportedComponents`: Contains every ID in `NativeComponentIds.all`
 - `supportedFeatures`:
   - `liquid_glass` (`NativeFeatureFlags.liquidGlass`) — iOS `26.0+`

@@ -1,6 +1,6 @@
 # Protocol
 
-`pigeons/native_ui_kit_api.dart` is the only source. Run `./tool/generate_pigeon.sh` after changing it, and never edit the generated files. The version is 2.0 and has not been released.
+`pigeons/native_ui_kit_api.dart` is the only source. Run `./tool/generate_pigeon.sh` after changing it, and never edit the generated files. The version is 2.1.
 
 | Call | Direction | Purpose |
 |---|---|---|

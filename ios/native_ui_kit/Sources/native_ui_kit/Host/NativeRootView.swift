@@ -142,8 +142,7 @@ struct NativeRootView: View {
       NativeImageView(props: props) { viewState.emit(WireImageEvent(loaded: $0)) }
     case let props as WireCarouselProps:
       NativeCarouselView(props: props, onPress: viewState.pressItem)
-    case let props as WireDialogProps:
-      NativeDialogView(props: props, theme: config.theme, onSelect: viewState.pressItem)
+    // Dialogs and sheets are presented by `NativePresentations`.
     default:
       EmptyView()
     }

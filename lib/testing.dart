@@ -286,7 +286,7 @@ class FakeNativeBridge extends NativePlatformBridge {
     WireRichTextProps() => const Size(320, 24),
     WireImageProps() => const Size(100, 100),
     WireCarouselProps(:final height) => Size(360, height),
-    WireDialogProps() => const Size(360, 640),
+    WireDialogProps() || WireSheetProps() => const Size(360, 640),
   };
 
   Size _estimateButtonSize(WireButtonProps config) {

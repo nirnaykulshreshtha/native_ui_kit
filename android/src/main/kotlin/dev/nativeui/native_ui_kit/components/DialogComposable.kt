@@ -16,14 +16,20 @@ import androidx.compose.ui.window.DialogProperties
 import dev.nativeui.native_ui_kit.bridge.*
 import kotlinx.coroutines.launch
 
-/** Shows a dialog, sheet, or menu in its own window while the view exists. */
+/** Shows a dialog, action sheet, or menu in its own window. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun NativeDialogContent(config: WireViewConfig, props: WireDialogProps, onSelect: (Int) -> Unit) {
-    var open by remember { mutableStateOf(true) }
+internal fun NativeDialogContent(
+    config: WireViewConfig,
+    props: WireDialogProps,
+    closing: Boolean,
+    onSelect: (Int) -> Unit,
+) {
+    var answered by remember { mutableStateOf(false) }
+    val open = !answered && !closing
     fun answer(index: Int) {
         if (!open) return
-        open = false
+        answered = true
         onSelect(index)
     }
     val error = MaterialTheme.colorScheme.error
@@ -83,6 +89,7 @@ internal fun NativeDialogContent(config: WireViewConfig, props: WireDialogProps,
                                 .clickable(enabled = item.enabled, role = Role.Button) {
                                     scope.launch { sheet.hide() }.invokeOnCompletion { answer(index) }
                                 }
+                                .padding(horizontal = 8.dp)
                                 .alpha(if (item.enabled) 1f else 0.38f),
                         )
                     }

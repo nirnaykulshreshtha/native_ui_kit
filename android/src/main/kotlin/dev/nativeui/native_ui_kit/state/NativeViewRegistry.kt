@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.nativeui.native_ui_kit.assets.NativeImageLoader
 import dev.nativeui.native_ui_kit.bridge.*
+import dev.nativeui.native_ui_kit.host.NativePresentations
 import dev.nativeui.native_ui_kit.renderer.ProtocolSpec
 import dev.nativeui.native_ui_kit.renderer.ValidationOutcome
 import kotlinx.coroutines.CoroutineScope
@@ -224,6 +225,26 @@ class NativeViewState(
     fun setDates(start: Long?, end: Long?) =
         change<WireDateProps>(WireDateEvent(start, end)) { it.copy(startMs = start, endMs = end) }
 
+    /** Changes one line of a sheet at once, then tells Dart about it. */
+    private fun changeSheetItem(id: String, event: WireSheetEvent, update: (WireSheetItem) -> WireSheetItem) =
+        change<WireSheetProps>(event) { props ->
+            props.copy(
+                sections = props.sections.map { section ->
+                    section.copy(items = section.items.map { if (it.id == id) update(it) else it })
+                },
+            )
+        }
+
+    fun toggleSheetItem(id: String, value: Boolean) =
+        changeSheetItem(id, WireSheetEvent(WireSheetAction.TOGGLED, itemId = id, value = value)) {
+            it.copy(value = value)
+        }
+
+    fun selectSheetSegment(id: String, index: Int) =
+        changeSheetItem(id, WireSheetEvent(WireSheetAction.SELECTED, itemId = id, index = index.toLong())) {
+            it.copy(selectedIndex = index.toLong())
+        }
+
     fun pressItem(index: Int) = emit(WireItemPressedEvent(index.toLong()))
 
     fun reportMeasuredSize(widthDp: Double, heightDp: Double) {
@@ -290,6 +311,9 @@ class NativeViewRegistry(
     private val views = mutableMapOf<String, NativeViewState>()
     private var registryDisposed = false
 
+    /** Shows dialogs, menus, and sheets, which have no platform view. */
+    internal var presentations: NativePresentations? = null
+
     fun getOrCreate(viewId: String): NativeViewState {
         synchronized(lock) {
             return views.getOrPut(viewId) { NativeViewState(viewId, eventSink, images) }
@@ -334,6 +358,15 @@ class NativeViewRegistry(
                 ),
             )
         }
+        val presenter = presentations
+        if (result.accepted && presenter != null && presenter.handles(config.props) && !presenter.show(state)) {
+            synchronized(lock) { views.remove(config.viewId) }
+            return WireApplyResult(
+                accepted = false,
+                errorCode = WireDiagnosticCode.LIFECYCLE_MISUSE,
+                errorMessage = "There is no activity to present in.",
+            )
+        }
         return result
     }
 
@@ -350,6 +383,7 @@ class NativeViewRegistry(
     }
 
     fun disposeView(viewId: String) {
+        presentations?.dismiss(viewId)
         val removed = synchronized(lock) { views.remove(viewId) }
         removed?.markDisposed()
     }
@@ -357,6 +391,7 @@ class NativeViewRegistry(
     fun trimMemory() = images.clear()
 
     fun disposeAll() {
+        presentations?.dismissAll()
         val snapshot: List<NativeViewState>
         synchronized(lock) {
             registryDisposed = true

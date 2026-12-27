@@ -171,6 +171,11 @@ enum WireIconToken {
   tools,
   face,
   favoriteOutline,
+  download,
+  pause,
+  stop,
+  music,
+  video,
 }
 
 enum WireButtonIconPosition { leading, trailing }
@@ -296,7 +301,23 @@ enum WireCarouselKind { hero, multiBrowse, uncontained }
 
 enum WireDialogKind { alert, actionSheet, menu }
 
+enum WireSheetItemKind { row, field, segments }
+
+enum WireSheetDetent { fit, medium, large }
+
 enum WireChangePhase { start, change, end }
+
+enum WireSheetAction {
+  dismissed,
+  back,
+  button,
+  pressed,
+  menu,
+  selected,
+  toggled,
+  textChanged,
+  submitted,
+}
 
 class WireCapabilities {
   WireCapabilities({
@@ -3666,6 +3687,338 @@ class WireDialogProps extends WireComponentProps {
   }
 }
 
+/// One line of a sheet: a list row, a text field, or a choice of segments.
+/// Events name it by [id], so they stay right when the lines move.
+class WireSheetItem {
+  WireSheetItem({
+    required this.id,
+    required this.kind,
+    required this.title,
+    this.subtitle,
+    this.icon,
+    this.image,
+    this.trailingText,
+    required this.accessory,
+    required this.value,
+    required this.enabled,
+    required this.tappable,
+    required this.destructive,
+    this.progress,
+    required this.menu,
+    this.text,
+    required this.autofocus,
+    required this.options,
+    required this.selectedIndex,
+  });
+
+  String id;
+
+  WireSheetItemKind kind;
+
+  String title;
+
+  String? subtitle;
+
+  WireIconToken? icon;
+
+  WireImageSource? image;
+
+  String? trailingText;
+
+  WireListAccessory accessory;
+
+  bool value;
+
+  bool enabled;
+
+  bool tappable;
+
+  bool destructive;
+
+  /// From 0 to 1. Below 0 is indeterminate.
+  double? progress;
+
+  List<WireMenuItem> menu;
+
+  /// What a field starts with. Native owns the text from then on.
+  String? text;
+
+  bool autofocus;
+
+  List<String> options;
+
+  int selectedIndex;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      id,
+      kind,
+      title,
+      subtitle,
+      icon,
+      image,
+      trailingText,
+      accessory,
+      value,
+      enabled,
+      tappable,
+      destructive,
+      progress,
+      menu,
+      text,
+      autofocus,
+      options,
+      selectedIndex,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static WireSheetItem decode(Object result) {
+    result as List<Object?>;
+    return WireSheetItem(
+      id: result[0]! as String,
+      kind: result[1]! as WireSheetItemKind,
+      title: result[2]! as String,
+      subtitle: result[3] as String?,
+      icon: result[4] as WireIconToken?,
+      image: result[5] as WireImageSource?,
+      trailingText: result[6] as String?,
+      accessory: result[7]! as WireListAccessory,
+      value: result[8]! as bool,
+      enabled: result[9]! as bool,
+      tappable: result[10]! as bool,
+      destructive: result[11]! as bool,
+      progress: result[12] as double?,
+      menu: (result[13]! as List<Object?>).cast<WireMenuItem>(),
+      text: result[14] as String?,
+      autofocus: result[15]! as bool,
+      options: (result[16]! as List<Object?>).cast<String>(),
+      selectedIndex: result[17]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WireSheetItem || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(id, other.id) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(subtitle, other.subtitle) &&
+        _deepEquals(icon, other.icon) &&
+        _deepEquals(image, other.image) &&
+        _deepEquals(trailingText, other.trailingText) &&
+        _deepEquals(accessory, other.accessory) &&
+        _deepEquals(value, other.value) &&
+        _deepEquals(enabled, other.enabled) &&
+        _deepEquals(tappable, other.tappable) &&
+        _deepEquals(destructive, other.destructive) &&
+        _deepEquals(progress, other.progress) &&
+        _deepEquals(menu, other.menu) &&
+        _deepEquals(text, other.text) &&
+        _deepEquals(autofocus, other.autofocus) &&
+        _deepEquals(options, other.options) &&
+        _deepEquals(selectedIndex, other.selectedIndex);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WireSheetItem(id: $id, kind: $kind, title: $title, subtitle: $subtitle, icon: $icon, image: $image, trailingText: $trailingText, accessory: $accessory, value: $value, enabled: $enabled, tappable: $tappable, destructive: $destructive, progress: $progress, menu: $menu, text: $text, autofocus: $autofocus, options: $options, selectedIndex: $selectedIndex)';
+  }
+}
+
+class WireSheetSection {
+  WireSheetSection({
+    this.header,
+    this.footer,
+    required this.items,
+    required this.multiple,
+  });
+
+  String? header;
+
+  String? footer;
+
+  List<WireSheetItem> items;
+
+  /// Whether several checkmark rows can be on at once.
+  bool multiple;
+
+  List<Object?> _toList() {
+    return <Object?>[header, footer, items, multiple];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static WireSheetSection decode(Object result) {
+    result as List<Object?>;
+    return WireSheetSection(
+      header: result[0] as String?,
+      footer: result[1] as String?,
+      items: (result[2]! as List<Object?>).cast<WireSheetItem>(),
+      multiple: result[3]! as bool,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WireSheetSection || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(header, other.header) &&
+        _deepEquals(footer, other.footer) &&
+        _deepEquals(items, other.items) &&
+        _deepEquals(multiple, other.multiple);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WireSheetSection(header: $header, footer: $footer, items: $items, multiple: $multiple)';
+  }
+}
+
+/// A system sheet with native content, presented while its view exists.
+class WireSheetProps extends WireComponentProps {
+  WireSheetProps({
+    required this.title,
+    this.subtitle,
+    required this.showsBack,
+    required this.page,
+    required this.sections,
+    this.buttonLabel,
+    this.buttonIcon,
+    required this.buttonEnabled,
+    this.buttonNote,
+    required this.detents,
+    required this.dismissible,
+    required this.closeLabel,
+    required this.backLabel,
+  });
+
+  String title;
+
+  String? subtitle;
+
+  bool showsBack;
+
+  /// Changes when the sheet shows another step, which starts at its top.
+  int page;
+
+  List<WireSheetSection> sections;
+
+  String? buttonLabel;
+
+  WireIconToken? buttonIcon;
+
+  bool buttonEnabled;
+
+  String? buttonNote;
+
+  List<WireSheetDetent> detents;
+
+  bool dismissible;
+
+  String closeLabel;
+
+  String backLabel;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      title,
+      subtitle,
+      showsBack,
+      page,
+      sections,
+      buttonLabel,
+      buttonIcon,
+      buttonEnabled,
+      buttonNote,
+      detents,
+      dismissible,
+      closeLabel,
+      backLabel,
+    ];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static WireSheetProps decode(Object result) {
+    result as List<Object?>;
+    return WireSheetProps(
+      title: result[0]! as String,
+      subtitle: result[1] as String?,
+      showsBack: result[2]! as bool,
+      page: result[3]! as int,
+      sections: (result[4]! as List<Object?>).cast<WireSheetSection>(),
+      buttonLabel: result[5] as String?,
+      buttonIcon: result[6] as WireIconToken?,
+      buttonEnabled: result[7]! as bool,
+      buttonNote: result[8] as String?,
+      detents: (result[9]! as List<Object?>).cast<WireSheetDetent>(),
+      dismissible: result[10]! as bool,
+      closeLabel: result[11]! as String,
+      backLabel: result[12]! as String,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WireSheetProps || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(title, other.title) &&
+        _deepEquals(subtitle, other.subtitle) &&
+        _deepEquals(showsBack, other.showsBack) &&
+        _deepEquals(page, other.page) &&
+        _deepEquals(sections, other.sections) &&
+        _deepEquals(buttonLabel, other.buttonLabel) &&
+        _deepEquals(buttonIcon, other.buttonIcon) &&
+        _deepEquals(buttonEnabled, other.buttonEnabled) &&
+        _deepEquals(buttonNote, other.buttonNote) &&
+        _deepEquals(detents, other.detents) &&
+        _deepEquals(dismissible, other.dismissible) &&
+        _deepEquals(closeLabel, other.closeLabel) &&
+        _deepEquals(backLabel, other.backLabel);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WireSheetProps(title: $title, subtitle: $subtitle, showsBack: $showsBack, page: $page, sections: $sections, buttonLabel: $buttonLabel, buttonIcon: $buttonIcon, buttonEnabled: $buttonEnabled, buttonNote: $buttonNote, detents: $detents, dismissible: $dismissible, closeLabel: $closeLabel, backLabel: $backLabel)';
+  }
+}
+
 /// Full state of one native view instance: identity, revision, and everything
 /// components share, plus the component's own [props].
 class WireViewConfig {
@@ -4189,6 +4542,70 @@ class WireDateEvent extends WireEventPayload {
   }
 }
 
+class WireSheetEvent extends WireEventPayload {
+  WireSheetEvent({
+    required this.action,
+    this.itemId,
+    this.index,
+    this.value,
+    this.text,
+  });
+
+  WireSheetAction action;
+
+  String? itemId;
+
+  int? index;
+
+  bool? value;
+
+  String? text;
+
+  List<Object?> _toList() {
+    return <Object?>[action, itemId, index, value, text];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static WireSheetEvent decode(Object result) {
+    result as List<Object?>;
+    return WireSheetEvent(
+      action: result[0]! as WireSheetAction,
+      itemId: result[1] as String?,
+      index: result[2] as int?,
+      value: result[3] as bool?,
+      text: result[4] as String?,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! WireSheetEvent || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(action, other.action) &&
+        _deepEquals(itemId, other.itemId) &&
+        _deepEquals(index, other.index) &&
+        _deepEquals(value, other.value) &&
+        _deepEquals(text, other.text);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'WireSheetEvent(action: $action, itemId: $itemId, index: $index, value: $value, text: $text)';
+  }
+}
+
 class WireImageEvent extends WireEventPayload {
   WireImageEvent({required this.loaded});
 
@@ -4681,179 +5098,200 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is WireDialogKind) {
       buffer.putUint8(177);
       writeValue(buffer, value.index);
-    } else if (value is WireChangePhase) {
+    } else if (value is WireSheetItemKind) {
       buffer.putUint8(178);
       writeValue(buffer, value.index);
-    } else if (value is WireCapabilities) {
+    } else if (value is WireSheetDetent) {
       buffer.putUint8(179);
-      writeValue(buffer, value.encode());
-    } else if (value is WireEdgeInsets) {
+      writeValue(buffer, value.index);
+    } else if (value is WireChangePhase) {
       buffer.putUint8(180);
-      writeValue(buffer, value.encode());
-    } else if (value is WireLiquidGlassConfig) {
+      writeValue(buffer, value.index);
+    } else if (value is WireSheetAction) {
       buffer.putUint8(181);
-      writeValue(buffer, value.encode());
-    } else if (value is WireIosButtonOptions) {
+      writeValue(buffer, value.index);
+    } else if (value is WireCapabilities) {
       buffer.putUint8(182);
       writeValue(buffer, value.encode());
-    } else if (value is WireAndroidButtonColors) {
+    } else if (value is WireEdgeInsets) {
       buffer.putUint8(183);
       writeValue(buffer, value.encode());
-    } else if (value is WireAndroidButtonElevation) {
+    } else if (value is WireLiquidGlassConfig) {
       buffer.putUint8(184);
       writeValue(buffer, value.encode());
-    } else if (value is WireAndroidBorderStroke) {
+    } else if (value is WireIosButtonOptions) {
       buffer.putUint8(185);
       writeValue(buffer, value.encode());
-    } else if (value is WireAndroidButtonOptions) {
+    } else if (value is WireAndroidButtonColors) {
       buffer.putUint8(186);
       writeValue(buffer, value.encode());
-    } else if (value is WireThemeContext) {
+    } else if (value is WireAndroidButtonElevation) {
       buffer.putUint8(187);
       writeValue(buffer, value.encode());
-    } else if (value is WireButtonProps) {
+    } else if (value is WireAndroidBorderStroke) {
       buffer.putUint8(188);
       writeValue(buffer, value.encode());
-    } else if (value is WireTextProps) {
+    } else if (value is WireAndroidButtonOptions) {
       buffer.putUint8(189);
       writeValue(buffer, value.encode());
-    } else if (value is WireIconProps) {
+    } else if (value is WireThemeContext) {
       buffer.putUint8(190);
       writeValue(buffer, value.encode());
-    } else if (value is WireDividerProps) {
+    } else if (value is WireButtonProps) {
       buffer.putUint8(191);
       writeValue(buffer, value.encode());
-    } else if (value is WireSurfaceProps) {
+    } else if (value is WireTextProps) {
       buffer.putUint8(192);
       writeValue(buffer, value.encode());
-    } else if (value is WireItem) {
+    } else if (value is WireIconProps) {
       buffer.putUint8(193);
       writeValue(buffer, value.encode());
-    } else if (value is WireAppBarProps) {
+    } else if (value is WireDividerProps) {
       buffer.putUint8(194);
       writeValue(buffer, value.encode());
-    } else if (value is WireDestinationsProps) {
+    } else if (value is WireSurfaceProps) {
       buffer.putUint8(195);
       writeValue(buffer, value.encode());
-    } else if (value is WireToolbarProps) {
+    } else if (value is WireItem) {
       buffer.putUint8(196);
       writeValue(buffer, value.encode());
-    } else if (value is WireListRow) {
+    } else if (value is WireAppBarProps) {
       buffer.putUint8(197);
       writeValue(buffer, value.encode());
-    } else if (value is WireListSectionProps) {
+    } else if (value is WireDestinationsProps) {
       buffer.putUint8(198);
       writeValue(buffer, value.encode());
-    } else if (value is WireToggleProps) {
+    } else if (value is WireToolbarProps) {
       buffer.putUint8(199);
       writeValue(buffer, value.encode());
-    } else if (value is WireChipProps) {
+    } else if (value is WireListRow) {
       buffer.putUint8(200);
       writeValue(buffer, value.encode());
-    } else if (value is WireIconButtonProps) {
+    } else if (value is WireListSectionProps) {
       buffer.putUint8(201);
       writeValue(buffer, value.encode());
-    } else if (value is WireSliderProps) {
+    } else if (value is WireToggleProps) {
       buffer.putUint8(202);
       writeValue(buffer, value.encode());
-    } else if (value is WireStepperProps) {
+    } else if (value is WireChipProps) {
       buffer.putUint8(203);
       writeValue(buffer, value.encode());
-    } else if (value is WirePickerProps) {
+    } else if (value is WireIconButtonProps) {
       buffer.putUint8(204);
       writeValue(buffer, value.encode());
-    } else if (value is WireButtonGroupProps) {
+    } else if (value is WireSliderProps) {
       buffer.putUint8(205);
       writeValue(buffer, value.encode());
-    } else if (value is WireMenuItem) {
+    } else if (value is WireStepperProps) {
       buffer.putUint8(206);
       writeValue(buffer, value.encode());
-    } else if (value is WireMenuProps) {
+    } else if (value is WirePickerProps) {
       buffer.putUint8(207);
       writeValue(buffer, value.encode());
-    } else if (value is WireFabProps) {
+    } else if (value is WireButtonGroupProps) {
       buffer.putUint8(208);
       writeValue(buffer, value.encode());
-    } else if (value is WireTextFieldProps) {
+    } else if (value is WireMenuItem) {
       buffer.putUint8(209);
       writeValue(buffer, value.encode());
-    } else if (value is WireDateProps) {
+    } else if (value is WireMenuProps) {
       buffer.putUint8(210);
       writeValue(buffer, value.encode());
-    } else if (value is WireProgressProps) {
+    } else if (value is WireFabProps) {
       buffer.putUint8(211);
       writeValue(buffer, value.encode());
-    } else if (value is WireBadgeProps) {
+    } else if (value is WireTextFieldProps) {
       buffer.putUint8(212);
       writeValue(buffer, value.encode());
-    } else if (value is WireBannerProps) {
+    } else if (value is WireDateProps) {
       buffer.putUint8(213);
       writeValue(buffer, value.encode());
-    } else if (value is WireTextSpan) {
+    } else if (value is WireProgressProps) {
       buffer.putUint8(214);
       writeValue(buffer, value.encode());
-    } else if (value is WireRichTextProps) {
+    } else if (value is WireBadgeProps) {
       buffer.putUint8(215);
       writeValue(buffer, value.encode());
-    } else if (value is WireImageSource) {
+    } else if (value is WireBannerProps) {
       buffer.putUint8(216);
       writeValue(buffer, value.encode());
-    } else if (value is WireImageProps) {
+    } else if (value is WireTextSpan) {
       buffer.putUint8(217);
       writeValue(buffer, value.encode());
-    } else if (value is WireCarouselItem) {
+    } else if (value is WireRichTextProps) {
       buffer.putUint8(218);
       writeValue(buffer, value.encode());
-    } else if (value is WireCarouselProps) {
+    } else if (value is WireImageSource) {
       buffer.putUint8(219);
       writeValue(buffer, value.encode());
-    } else if (value is WireDialogProps) {
+    } else if (value is WireImageProps) {
       buffer.putUint8(220);
       writeValue(buffer, value.encode());
-    } else if (value is WireViewConfig) {
+    } else if (value is WireCarouselItem) {
       buffer.putUint8(221);
       writeValue(buffer, value.encode());
-    } else if (value is WirePressedEvent) {
+    } else if (value is WireCarouselProps) {
       buffer.putUint8(222);
       writeValue(buffer, value.encode());
-    } else if (value is WireItemPressedEvent) {
+    } else if (value is WireDialogProps) {
       buffer.putUint8(223);
       writeValue(buffer, value.encode());
-    } else if (value is WireItemToggledEvent) {
+    } else if (value is WireSheetItem) {
       buffer.putUint8(224);
       writeValue(buffer, value.encode());
-    } else if (value is WireToggledEvent) {
+    } else if (value is WireSheetSection) {
       buffer.putUint8(225);
       writeValue(buffer, value.encode());
-    } else if (value is WireRangeEvent) {
+    } else if (value is WireSheetProps) {
       buffer.putUint8(226);
       writeValue(buffer, value.encode());
-    } else if (value is WireTextChangedEvent) {
+    } else if (value is WireViewConfig) {
       buffer.putUint8(227);
       writeValue(buffer, value.encode());
-    } else if (value is WireTextSubmittedEvent) {
+    } else if (value is WirePressedEvent) {
       buffer.putUint8(228);
       writeValue(buffer, value.encode());
-    } else if (value is WireFocusEvent) {
+    } else if (value is WireItemPressedEvent) {
       buffer.putUint8(229);
       writeValue(buffer, value.encode());
-    } else if (value is WireDateEvent) {
+    } else if (value is WireItemToggledEvent) {
       buffer.putUint8(230);
       writeValue(buffer, value.encode());
-    } else if (value is WireImageEvent) {
+    } else if (value is WireToggledEvent) {
       buffer.putUint8(231);
       writeValue(buffer, value.encode());
-    } else if (value is WireViewEvent) {
+    } else if (value is WireRangeEvent) {
       buffer.putUint8(232);
       writeValue(buffer, value.encode());
-    } else if (value is WireApplyResult) {
+    } else if (value is WireTextChangedEvent) {
       buffer.putUint8(233);
       writeValue(buffer, value.encode());
-    } else if (value is WireDiagnostic) {
+    } else if (value is WireTextSubmittedEvent) {
       buffer.putUint8(234);
       writeValue(buffer, value.encode());
-    } else if (value is WireColors) {
+    } else if (value is WireFocusEvent) {
       buffer.putUint8(235);
+      writeValue(buffer, value.encode());
+    } else if (value is WireDateEvent) {
+      buffer.putUint8(236);
+      writeValue(buffer, value.encode());
+    } else if (value is WireSheetEvent) {
+      buffer.putUint8(237);
+      writeValue(buffer, value.encode());
+    } else if (value is WireImageEvent) {
+      buffer.putUint8(238);
+      writeValue(buffer, value.encode());
+    } else if (value is WireViewEvent) {
+      buffer.putUint8(239);
+      writeValue(buffer, value.encode());
+    } else if (value is WireApplyResult) {
+      buffer.putUint8(240);
+      writeValue(buffer, value.encode());
+    } else if (value is WireDiagnostic) {
+      buffer.putUint8(241);
+      writeValue(buffer, value.encode());
+    } else if (value is WireColors) {
+      buffer.putUint8(242);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -5012,120 +5450,137 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : WireDialogKind.values[value];
       case 178:
         final value = readValue(buffer) as int?;
-        return value == null ? null : WireChangePhase.values[value];
+        return value == null ? null : WireSheetItemKind.values[value];
       case 179:
-        return WireCapabilities.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : WireSheetDetent.values[value];
       case 180:
-        return WireEdgeInsets.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : WireChangePhase.values[value];
       case 181:
-        return WireLiquidGlassConfig.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : WireSheetAction.values[value];
       case 182:
-        return WireIosButtonOptions.decode(readValue(buffer)!);
+        return WireCapabilities.decode(readValue(buffer)!);
       case 183:
-        return WireAndroidButtonColors.decode(readValue(buffer)!);
+        return WireEdgeInsets.decode(readValue(buffer)!);
       case 184:
-        return WireAndroidButtonElevation.decode(readValue(buffer)!);
+        return WireLiquidGlassConfig.decode(readValue(buffer)!);
       case 185:
-        return WireAndroidBorderStroke.decode(readValue(buffer)!);
+        return WireIosButtonOptions.decode(readValue(buffer)!);
       case 186:
-        return WireAndroidButtonOptions.decode(readValue(buffer)!);
+        return WireAndroidButtonColors.decode(readValue(buffer)!);
       case 187:
-        return WireThemeContext.decode(readValue(buffer)!);
+        return WireAndroidButtonElevation.decode(readValue(buffer)!);
       case 188:
-        return WireButtonProps.decode(readValue(buffer)!);
+        return WireAndroidBorderStroke.decode(readValue(buffer)!);
       case 189:
-        return WireTextProps.decode(readValue(buffer)!);
+        return WireAndroidButtonOptions.decode(readValue(buffer)!);
       case 190:
-        return WireIconProps.decode(readValue(buffer)!);
+        return WireThemeContext.decode(readValue(buffer)!);
       case 191:
-        return WireDividerProps.decode(readValue(buffer)!);
+        return WireButtonProps.decode(readValue(buffer)!);
       case 192:
-        return WireSurfaceProps.decode(readValue(buffer)!);
+        return WireTextProps.decode(readValue(buffer)!);
       case 193:
-        return WireItem.decode(readValue(buffer)!);
+        return WireIconProps.decode(readValue(buffer)!);
       case 194:
-        return WireAppBarProps.decode(readValue(buffer)!);
+        return WireDividerProps.decode(readValue(buffer)!);
       case 195:
-        return WireDestinationsProps.decode(readValue(buffer)!);
+        return WireSurfaceProps.decode(readValue(buffer)!);
       case 196:
-        return WireToolbarProps.decode(readValue(buffer)!);
+        return WireItem.decode(readValue(buffer)!);
       case 197:
-        return WireListRow.decode(readValue(buffer)!);
+        return WireAppBarProps.decode(readValue(buffer)!);
       case 198:
-        return WireListSectionProps.decode(readValue(buffer)!);
+        return WireDestinationsProps.decode(readValue(buffer)!);
       case 199:
-        return WireToggleProps.decode(readValue(buffer)!);
+        return WireToolbarProps.decode(readValue(buffer)!);
       case 200:
-        return WireChipProps.decode(readValue(buffer)!);
+        return WireListRow.decode(readValue(buffer)!);
       case 201:
-        return WireIconButtonProps.decode(readValue(buffer)!);
+        return WireListSectionProps.decode(readValue(buffer)!);
       case 202:
-        return WireSliderProps.decode(readValue(buffer)!);
+        return WireToggleProps.decode(readValue(buffer)!);
       case 203:
-        return WireStepperProps.decode(readValue(buffer)!);
+        return WireChipProps.decode(readValue(buffer)!);
       case 204:
-        return WirePickerProps.decode(readValue(buffer)!);
+        return WireIconButtonProps.decode(readValue(buffer)!);
       case 205:
-        return WireButtonGroupProps.decode(readValue(buffer)!);
+        return WireSliderProps.decode(readValue(buffer)!);
       case 206:
-        return WireMenuItem.decode(readValue(buffer)!);
+        return WireStepperProps.decode(readValue(buffer)!);
       case 207:
-        return WireMenuProps.decode(readValue(buffer)!);
+        return WirePickerProps.decode(readValue(buffer)!);
       case 208:
-        return WireFabProps.decode(readValue(buffer)!);
+        return WireButtonGroupProps.decode(readValue(buffer)!);
       case 209:
-        return WireTextFieldProps.decode(readValue(buffer)!);
+        return WireMenuItem.decode(readValue(buffer)!);
       case 210:
-        return WireDateProps.decode(readValue(buffer)!);
+        return WireMenuProps.decode(readValue(buffer)!);
       case 211:
-        return WireProgressProps.decode(readValue(buffer)!);
+        return WireFabProps.decode(readValue(buffer)!);
       case 212:
-        return WireBadgeProps.decode(readValue(buffer)!);
+        return WireTextFieldProps.decode(readValue(buffer)!);
       case 213:
-        return WireBannerProps.decode(readValue(buffer)!);
+        return WireDateProps.decode(readValue(buffer)!);
       case 214:
-        return WireTextSpan.decode(readValue(buffer)!);
+        return WireProgressProps.decode(readValue(buffer)!);
       case 215:
-        return WireRichTextProps.decode(readValue(buffer)!);
+        return WireBadgeProps.decode(readValue(buffer)!);
       case 216:
-        return WireImageSource.decode(readValue(buffer)!);
+        return WireBannerProps.decode(readValue(buffer)!);
       case 217:
-        return WireImageProps.decode(readValue(buffer)!);
+        return WireTextSpan.decode(readValue(buffer)!);
       case 218:
-        return WireCarouselItem.decode(readValue(buffer)!);
+        return WireRichTextProps.decode(readValue(buffer)!);
       case 219:
-        return WireCarouselProps.decode(readValue(buffer)!);
+        return WireImageSource.decode(readValue(buffer)!);
       case 220:
-        return WireDialogProps.decode(readValue(buffer)!);
+        return WireImageProps.decode(readValue(buffer)!);
       case 221:
-        return WireViewConfig.decode(readValue(buffer)!);
+        return WireCarouselItem.decode(readValue(buffer)!);
       case 222:
-        return WirePressedEvent.decode(readValue(buffer)!);
+        return WireCarouselProps.decode(readValue(buffer)!);
       case 223:
-        return WireItemPressedEvent.decode(readValue(buffer)!);
+        return WireDialogProps.decode(readValue(buffer)!);
       case 224:
-        return WireItemToggledEvent.decode(readValue(buffer)!);
+        return WireSheetItem.decode(readValue(buffer)!);
       case 225:
-        return WireToggledEvent.decode(readValue(buffer)!);
+        return WireSheetSection.decode(readValue(buffer)!);
       case 226:
-        return WireRangeEvent.decode(readValue(buffer)!);
+        return WireSheetProps.decode(readValue(buffer)!);
       case 227:
-        return WireTextChangedEvent.decode(readValue(buffer)!);
+        return WireViewConfig.decode(readValue(buffer)!);
       case 228:
-        return WireTextSubmittedEvent.decode(readValue(buffer)!);
+        return WirePressedEvent.decode(readValue(buffer)!);
       case 229:
-        return WireFocusEvent.decode(readValue(buffer)!);
+        return WireItemPressedEvent.decode(readValue(buffer)!);
       case 230:
-        return WireDateEvent.decode(readValue(buffer)!);
+        return WireItemToggledEvent.decode(readValue(buffer)!);
       case 231:
-        return WireImageEvent.decode(readValue(buffer)!);
+        return WireToggledEvent.decode(readValue(buffer)!);
       case 232:
-        return WireViewEvent.decode(readValue(buffer)!);
+        return WireRangeEvent.decode(readValue(buffer)!);
       case 233:
-        return WireApplyResult.decode(readValue(buffer)!);
+        return WireTextChangedEvent.decode(readValue(buffer)!);
       case 234:
-        return WireDiagnostic.decode(readValue(buffer)!);
+        return WireTextSubmittedEvent.decode(readValue(buffer)!);
       case 235:
+        return WireFocusEvent.decode(readValue(buffer)!);
+      case 236:
+        return WireDateEvent.decode(readValue(buffer)!);
+      case 237:
+        return WireSheetEvent.decode(readValue(buffer)!);
+      case 238:
+        return WireImageEvent.decode(readValue(buffer)!);
+      case 239:
+        return WireViewEvent.decode(readValue(buffer)!);
+      case 240:
+        return WireApplyResult.decode(readValue(buffer)!);
+      case 241:
+        return WireDiagnostic.decode(readValue(buffer)!);
+      case 242:
         return WireColors.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

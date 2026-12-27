@@ -14,12 +14,15 @@ internal sealed class ValidationOutcome {
 
 internal object ProtocolSpec {
     const val PROTOCOL_MAJOR = 2L
-    const val PROTOCOL_MINOR = 0L
+    const val PROTOCOL_MINOR = 1L
     const val COMP_BUTTON = "native.button"
     const val MAX_VIEW_ID_LENGTH = 128
     const val MAX_TEXT_LENGTH = 16384
 
     const val MAX_ITEMS = 200
+
+    /** A sheet's list only builds the rows on screen, so it can hold more. */
+    const val MAX_SHEET_ITEMS = 5000
     const val MAX_IMAGE_BYTES = 2 * 1024 * 1024
 
     val SUPPORTED_COMPONENTS = listOf(
@@ -50,6 +53,7 @@ internal object ProtocolSpec {
         "native.image",
         "native.carousel",
         "native.dialog",
+        "native.sheet",
     )
     val SUPPORTED_FEATURES = listOf(
         "material3",

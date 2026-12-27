@@ -116,6 +116,21 @@ internal fun validateCatalogProps(props: WireComponentProps): ValidationOutcome 
         textsValid(props.title, props.message) to "text is too long.",
         (props.actions.isNotEmpty() && menuItemsValid(props.actions)) to "actions are invalid.",
     )
+    is WireSheetProps -> {
+        val items = props.sections.flatMap { it.items }
+        check(
+            textsValid(props.title, props.subtitle, props.buttonLabel, props.buttonNote) to "sheet text is too long.",
+            props.detents.isNotEmpty() to "a sheet needs a detent.",
+            (items.size <= ProtocolSpec.MAX_SHEET_ITEMS) to
+                "a sheet holds at most ${ProtocolSpec.MAX_SHEET_ITEMS} items.",
+            (items.distinctBy { it.id }.size == items.size) to "sheet item ids must be unique.",
+            items.all {
+                textsValid(it.title, it.subtitle, it.trailingText, it.text) && menuItemsValid(it.menu) &&
+                    it.options.size <= ProtocolSpec.MAX_ITEMS && (it.image?.let(::imageValid) ?: true) &&
+                    (it.progress?.isFinite() ?: true)
+            } to "sheet items are invalid.",
+        )
+    }
 }
 
 private fun check(vararg rules: Pair<Boolean, String>): ValidationOutcome =

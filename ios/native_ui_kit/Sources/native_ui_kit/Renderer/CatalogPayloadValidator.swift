@@ -149,6 +149,24 @@ extension ProtocolSpec {
         (areValid([p.title, p.message]), "text is too long."),
         (!p.actions.isEmpty && areValid(p.actions), "actions are invalid.")
       )
+    case let p as WireSheetProps:
+      let items = p.sections.flatMap(\.items)
+      return check(
+        (
+          areValid([p.title, p.subtitle, p.buttonLabel, p.buttonNote]),
+          "sheet text is too long."
+        ),
+        (!p.detents.isEmpty, "a sheet needs a detent."),
+        (items.count <= maxSheetItems, "a sheet holds at most \(maxSheetItems) items."),
+        (Set(items.map(\.id)).count == items.count, "sheet item ids must be unique."),
+        (
+          items.allSatisfy {
+            areValid([$0.title, $0.subtitle, $0.trailingText, $0.text]) && areValid($0.menu)
+              && $0.options.count <= maxItems && ($0.image.map(isValid) ?? true)
+              && ($0.progress?.isFinite ?? true)
+          }, "sheet items are invalid."
+        )
+      )
     default:
       return .invalid(
         code: .unsupportedCapability,

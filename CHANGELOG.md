@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added `showNativeSheet`: the system's own sheet with native rows, choices, switches, fields, segments, row menus, progress, and steps.
+- Added `showNativeMenu`, which opens a menu at a point without a widget for each control.
+- Fixed the page ignoring the first touch after a menu or dialog closed. They no longer open over a full-screen platform view.
+- Fixed native tab bars ignoring taps on iOS 26 and later.
+- Action sheet rows on Android line up with the title.
+- Added `icon` to `NativeDialogAction`, and the download, pause, stop, music, and video icons.
+
 ## 0.1.0
 
 - Fixed lists on iOS jumping and flickering while they scroll under the status bar or home indicator.

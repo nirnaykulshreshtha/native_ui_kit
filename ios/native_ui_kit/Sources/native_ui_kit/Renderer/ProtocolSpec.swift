@@ -7,12 +7,14 @@ enum ValidationOutcome {
 
 enum ProtocolSpec {
   static let protocolMajor: Int64 = 2
-  static let protocolMinor: Int64 = 0
+  static let protocolMinor: Int64 = 1
   static let compButton = "native.button"
   static let maxViewIdLength = 128
   static let maxTextLength = 16384
 
   static let maxItems = 200
+  /// A sheet's list only builds the rows on screen, so it can hold more.
+  static let maxSheetItems = 5000
   static let maxImageBytes = 2 * 1024 * 1024
 
   static let supportedComponents: [String] = [
@@ -36,6 +38,7 @@ enum ProtocolSpec {
     "native.image",
     "native.carousel",
     "native.dialog",
+    "native.sheet",
   ]
 
   static var supportsLiquidGlass: Bool {

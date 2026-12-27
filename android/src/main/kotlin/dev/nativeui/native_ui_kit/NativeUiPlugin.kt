@@ -14,6 +14,7 @@ import dev.nativeui.native_ui_kit.bridge.WireColors
 import dev.nativeui.native_ui_kit.bridge.WireThemeContext
 import dev.nativeui.native_ui_kit.bridge.WireViewConfig
 import dev.nativeui.native_ui_kit.host.NativePlatformViewFactory
+import dev.nativeui.native_ui_kit.host.NativePresentations
 import dev.nativeui.native_ui_kit.renderer.ProtocolSpec
 import dev.nativeui.native_ui_kit.state.NativeViewRegistry
 import dev.nativeui.native_ui_kit.state.PigeonViewEventSink
@@ -58,6 +59,7 @@ class NativeUiPlugin : FlutterPlugin, ActivityAware, NativeUiHostApi {
             engineId = binding.engineId,
             eventSink = sink,
         )
+        viewRegistry.presentations = NativePresentations { currentActivity }
         engineScope = scope
         appContext = binding.applicationContext
         binding.applicationContext.registerComponentCallbacks(memoryCallbacks)
@@ -89,17 +91,21 @@ class NativeUiPlugin : FlutterPlugin, ActivityAware, NativeUiHostApi {
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
         currentActivity = binding.activity
+        registry?.presentations?.attach()
     }
 
     override fun onDetachedFromActivityForConfigChanges() {
+        registry?.presentations?.detach()
         currentActivity = null
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
         currentActivity = binding.activity
+        registry?.presentations?.attach()
     }
 
     override fun onDetachedFromActivity() {
+        registry?.presentations?.detach()
         currentActivity = null
     }
 

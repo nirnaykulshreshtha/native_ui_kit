@@ -136,6 +136,8 @@ In the last column, "app" means the app owns the value and passes it back in ([A
 |---|---|---|
 | `showNativeDialog` | `UIAlertController` | `AlertDialog` |
 | `showNativeActionSheet` | `UIAlertController`, action sheet style | `ModalBottomSheet` |
+| `showNativeMenu` | `UIMenu` at a point | `DropdownMenu` at a point |
+| `showNativeSheet` | `UISheetPresentationController` with a SwiftUI `List` | `ModalBottomSheet` with segmented rows |
 | `showNativeBottomSheet` | Native surface behind Flutter content | same |
 | `showNativePopover` | Glass panel behind Flutter content | Tonal surface behind Flutter content |
 
@@ -180,7 +182,8 @@ In the last column, "app" means the app owns the value and passes it back in ([A
 ### Known limits
 
 - Only `NativeButton` has full `ios` and `android` option objects. Other components expose the main properties of each platform.
-- Dragging a sheet does not hand over from a scrollable inside it.
+- `showNativeSheet` cannot hold Flutter widgets, because Flutter draws into one view per engine on phones. Use `showNativeBottomSheet` for those.
+- Before iOS 18, a system sheet that should fit its content opens at medium height.
 - The iOS tab bar does not minimize on scroll and has no accessory. iOS tabs ignore icons.
 - Lists have no swipe actions. Text has no custom fonts.
 - On Android, a text size set only inside the app does not reach menus and dialogs; the system text size does.

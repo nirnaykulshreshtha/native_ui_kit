@@ -2,7 +2,7 @@
 const int kNativeUiProtocolMajor = 2;
 
 /// Minor wire protocol version. Additive compatible extensions increment this.
-const int kNativeUiProtocolMinor = 0;
+const int kNativeUiProtocolMinor = 1;
 
 /// Platform view registration identifier shared by every native component.
 const String kNativeUiViewType = 'dev.nativeui.native_ui_kit/view';

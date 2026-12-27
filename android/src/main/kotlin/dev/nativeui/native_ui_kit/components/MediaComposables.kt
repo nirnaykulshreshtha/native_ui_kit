@@ -94,7 +94,7 @@ private sealed interface ImageState {
 }
 
 @Composable
-private fun LoadedImage(
+internal fun LoadedImage(
     loader: NativeImageLoader,
     source: WireImageSource,
     fit: WireImageFit,

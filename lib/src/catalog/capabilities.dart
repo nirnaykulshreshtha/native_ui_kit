@@ -119,6 +119,9 @@ abstract final class NativeComponentIds {
   /// Dialog, action sheet, and context menu component ID.
   static const String dialog = 'native.dialog';
 
+  /// `showNativeSheet` component ID.
+  static const String sheet = 'native.sheet';
+
   /// Every component this version of the package can render.
   static const Set<String> all = <String>{
     button,
@@ -148,6 +151,7 @@ abstract final class NativeComponentIds {
     image,
     carousel,
     dialog,
+    sheet,
   };
 }
 

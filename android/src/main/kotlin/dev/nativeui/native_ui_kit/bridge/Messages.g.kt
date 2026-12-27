@@ -304,7 +304,12 @@ enum class WireIconToken(val raw: Int) {
   LOGOUT(37),
   TOOLS(38),
   FACE(39),
-  FAVORITE_OUTLINE(40);
+  FAVORITE_OUTLINE(40),
+  DOWNLOAD(41),
+  PAUSE(42),
+  STOP(43),
+  MUSIC(44),
+  VIDEO(45);
 
   companion object {
     private val pigeonValues = values()
@@ -980,6 +985,34 @@ enum class WireDialogKind(val raw: Int) {
   }
 }
 
+enum class WireSheetItemKind(val raw: Int) {
+  ROW(0),
+  FIELD(1),
+  SEGMENTS(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): WireSheetItemKind? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
+enum class WireSheetDetent(val raw: Int) {
+  FIT(0),
+  MEDIUM(1),
+  LARGE(2);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): WireSheetDetent? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 enum class WireChangePhase(val raw: Int) {
   START(0),
   CHANGE(1),
@@ -989,6 +1022,26 @@ enum class WireChangePhase(val raw: Int) {
     private val pigeonValues = values()
 
     fun ofRaw(raw: Int): WireChangePhase? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
+enum class WireSheetAction(val raw: Int) {
+  DISMISSED(0),
+  BACK(1),
+  BUTTON(2),
+  PRESSED(3),
+  MENU(4),
+  SELECTED(5),
+  TOGGLED(6),
+  TEXT_CHANGED(7),
+  SUBMITTED(8);
+
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): WireSheetAction? {
       return pigeonValues.getOrNull(raw)
     }
   }
@@ -3627,6 +3680,258 @@ data class WireDialogProps (
 }
 
 /**
+ * One line of a sheet: a list row, a text field, or a choice of segments.
+ * Events name it by [id], so they stay right when the lines move.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class WireSheetItem (
+  val id: String,
+  val kind: WireSheetItemKind,
+  val title: String,
+  val subtitle: String? = null,
+  val icon: WireIconToken? = null,
+  val image: WireImageSource? = null,
+  val trailingText: String? = null,
+  val accessory: WireListAccessory,
+  val value: Boolean,
+  val enabled: Boolean,
+  val tappable: Boolean,
+  val destructive: Boolean,
+  /** From 0 to 1. Below 0 is indeterminate. */
+  val progress: Double? = null,
+  val menu: List<WireMenuItem>,
+  /** What a field starts with. Native owns the text from then on. */
+  val text: String? = null,
+  val autofocus: Boolean,
+  val options: List<String>,
+  val selectedIndex: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): WireSheetItem {
+      val id = pigeonVar_list[0] as String
+      val kind = pigeonVar_list[1] as WireSheetItemKind
+      val title = pigeonVar_list[2] as String
+      val subtitle = pigeonVar_list[3] as String?
+      val icon = pigeonVar_list[4] as WireIconToken?
+      val image = pigeonVar_list[5] as WireImageSource?
+      val trailingText = pigeonVar_list[6] as String?
+      val accessory = pigeonVar_list[7] as WireListAccessory
+      val value = pigeonVar_list[8] as Boolean
+      val enabled = pigeonVar_list[9] as Boolean
+      val tappable = pigeonVar_list[10] as Boolean
+      val destructive = pigeonVar_list[11] as Boolean
+      val progress = pigeonVar_list[12] as Double?
+      val menu = pigeonVar_list[13] as List<WireMenuItem>
+      val text = pigeonVar_list[14] as String?
+      val autofocus = pigeonVar_list[15] as Boolean
+      val options = pigeonVar_list[16] as List<String>
+      val selectedIndex = pigeonVar_list[17] as Long
+      return WireSheetItem(id, kind, title, subtitle, icon, image, trailingText, accessory, value, enabled, tappable, destructive, progress, menu, text, autofocus, options, selectedIndex)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      id,
+      kind,
+      title,
+      subtitle,
+      icon,
+      image,
+      trailingText,
+      accessory,
+      value,
+      enabled,
+      tappable,
+      destructive,
+      progress,
+      menu,
+      text,
+      autofocus,
+      options,
+      selectedIndex,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as WireSheetItem
+    return MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.kind, other.kind) && MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.subtitle, other.subtitle) && MessagesPigeonUtils.deepEquals(this.icon, other.icon) && MessagesPigeonUtils.deepEquals(this.image, other.image) && MessagesPigeonUtils.deepEquals(this.trailingText, other.trailingText) && MessagesPigeonUtils.deepEquals(this.accessory, other.accessory) && MessagesPigeonUtils.deepEquals(this.value, other.value) && MessagesPigeonUtils.deepEquals(this.enabled, other.enabled) && MessagesPigeonUtils.deepEquals(this.tappable, other.tappable) && MessagesPigeonUtils.deepEquals(this.destructive, other.destructive) && MessagesPigeonUtils.deepEquals(this.progress, other.progress) && MessagesPigeonUtils.deepEquals(this.menu, other.menu) && MessagesPigeonUtils.deepEquals(this.text, other.text) && MessagesPigeonUtils.deepEquals(this.autofocus, other.autofocus) && MessagesPigeonUtils.deepEquals(this.options, other.options) && MessagesPigeonUtils.deepEquals(this.selectedIndex, other.selectedIndex)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.id)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.kind)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.title)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.subtitle)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.icon)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.image)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.trailingText)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.accessory)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.value)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.enabled)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.tappable)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.destructive)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.progress)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.menu)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.text)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.autofocus)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.options)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.selectedIndex)
+    return result
+  }
+  override fun toString(): String {
+    return "WireSheetItem(id=$id, kind=$kind, title=$title, subtitle=$subtitle, icon=$icon, image=$image, trailingText=$trailingText, accessory=$accessory, value=$value, enabled=$enabled, tappable=$tappable, destructive=$destructive, progress=$progress, menu=$menu, text=$text, autofocus=$autofocus, options=$options, selectedIndex=$selectedIndex)"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
+data class WireSheetSection (
+  val header: String? = null,
+  val footer: String? = null,
+  val items: List<WireSheetItem>,
+  /** Whether several checkmark rows can be on at once. */
+  val multiple: Boolean
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): WireSheetSection {
+      val header = pigeonVar_list[0] as String?
+      val footer = pigeonVar_list[1] as String?
+      val items = pigeonVar_list[2] as List<WireSheetItem>
+      val multiple = pigeonVar_list[3] as Boolean
+      return WireSheetSection(header, footer, items, multiple)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      header,
+      footer,
+      items,
+      multiple,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as WireSheetSection
+    return MessagesPigeonUtils.deepEquals(this.header, other.header) && MessagesPigeonUtils.deepEquals(this.footer, other.footer) && MessagesPigeonUtils.deepEquals(this.items, other.items) && MessagesPigeonUtils.deepEquals(this.multiple, other.multiple)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.header)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.footer)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.items)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.multiple)
+    return result
+  }
+  override fun toString(): String {
+    return "WireSheetSection(header=$header, footer=$footer, items=$items, multiple=$multiple)"
+  }
+}
+
+/**
+ * A system sheet with native content, presented while its view exists.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class WireSheetProps (
+  val title: String,
+  val subtitle: String? = null,
+  val showsBack: Boolean,
+  /** Changes when the sheet shows another step, which starts at its top. */
+  val page: Long,
+  val sections: List<WireSheetSection>,
+  val buttonLabel: String? = null,
+  val buttonIcon: WireIconToken? = null,
+  val buttonEnabled: Boolean,
+  val buttonNote: String? = null,
+  val detents: List<WireSheetDetent>,
+  val dismissible: Boolean,
+  val closeLabel: String,
+  val backLabel: String
+) : WireComponentProps()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): WireSheetProps {
+      val title = pigeonVar_list[0] as String
+      val subtitle = pigeonVar_list[1] as String?
+      val showsBack = pigeonVar_list[2] as Boolean
+      val page = pigeonVar_list[3] as Long
+      val sections = pigeonVar_list[4] as List<WireSheetSection>
+      val buttonLabel = pigeonVar_list[5] as String?
+      val buttonIcon = pigeonVar_list[6] as WireIconToken?
+      val buttonEnabled = pigeonVar_list[7] as Boolean
+      val buttonNote = pigeonVar_list[8] as String?
+      val detents = pigeonVar_list[9] as List<WireSheetDetent>
+      val dismissible = pigeonVar_list[10] as Boolean
+      val closeLabel = pigeonVar_list[11] as String
+      val backLabel = pigeonVar_list[12] as String
+      return WireSheetProps(title, subtitle, showsBack, page, sections, buttonLabel, buttonIcon, buttonEnabled, buttonNote, detents, dismissible, closeLabel, backLabel)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      title,
+      subtitle,
+      showsBack,
+      page,
+      sections,
+      buttonLabel,
+      buttonIcon,
+      buttonEnabled,
+      buttonNote,
+      detents,
+      dismissible,
+      closeLabel,
+      backLabel,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as WireSheetProps
+    return MessagesPigeonUtils.deepEquals(this.title, other.title) && MessagesPigeonUtils.deepEquals(this.subtitle, other.subtitle) && MessagesPigeonUtils.deepEquals(this.showsBack, other.showsBack) && MessagesPigeonUtils.deepEquals(this.page, other.page) && MessagesPigeonUtils.deepEquals(this.sections, other.sections) && MessagesPigeonUtils.deepEquals(this.buttonLabel, other.buttonLabel) && MessagesPigeonUtils.deepEquals(this.buttonIcon, other.buttonIcon) && MessagesPigeonUtils.deepEquals(this.buttonEnabled, other.buttonEnabled) && MessagesPigeonUtils.deepEquals(this.buttonNote, other.buttonNote) && MessagesPigeonUtils.deepEquals(this.detents, other.detents) && MessagesPigeonUtils.deepEquals(this.dismissible, other.dismissible) && MessagesPigeonUtils.deepEquals(this.closeLabel, other.closeLabel) && MessagesPigeonUtils.deepEquals(this.backLabel, other.backLabel)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.title)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.subtitle)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.showsBack)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.page)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.sections)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.buttonLabel)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.buttonIcon)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.buttonEnabled)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.buttonNote)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.detents)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.dismissible)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.closeLabel)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.backLabel)
+    return result
+  }
+  override fun toString(): String {
+    return "WireSheetProps(title=$title, subtitle=$subtitle, showsBack=$showsBack, page=$page, sections=$sections, buttonLabel=$buttonLabel, buttonIcon=$buttonIcon, buttonEnabled=$buttonEnabled, buttonNote=$buttonNote, detents=$detents, dismissible=$dismissible, closeLabel=$closeLabel, backLabel=$backLabel)"
+  }
+}
+
+/**
  * Full state of one native view instance: identity, revision, and everything
  * components share, plus the component's own [props].
  *
@@ -4086,6 +4391,59 @@ data class WireDateEvent (
   }
   override fun toString(): String {
     return "WireDateEvent(startMs=$startMs, endMs=$endMs)"
+  }
+}
+
+/** Generated class from Pigeon that represents data sent in messages. */
+data class WireSheetEvent (
+  val action: WireSheetAction,
+  val itemId: String? = null,
+  val index: Long? = null,
+  val value: Boolean? = null,
+  val text: String? = null
+) : WireEventPayload()
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): WireSheetEvent {
+      val action = pigeonVar_list[0] as WireSheetAction
+      val itemId = pigeonVar_list[1] as String?
+      val index = pigeonVar_list[2] as Long?
+      val value = pigeonVar_list[3] as Boolean?
+      val text = pigeonVar_list[4] as String?
+      return WireSheetEvent(action, itemId, index, value, text)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      action,
+      itemId,
+      index,
+      value,
+      text,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as WireSheetEvent
+    return MessagesPigeonUtils.deepEquals(this.action, other.action) && MessagesPigeonUtils.deepEquals(this.itemId, other.itemId) && MessagesPigeonUtils.deepEquals(this.index, other.index) && MessagesPigeonUtils.deepEquals(this.value, other.value) && MessagesPigeonUtils.deepEquals(this.text, other.text)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.action)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.itemId)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.index)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.value)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.text)
+    return result
+  }
+  override fun toString(): String {
+    return "WireSheetEvent(action=$action, itemId=$itemId, index=$index, value=$value, text=$text)"
   }
 }
 
@@ -4611,290 +4969,325 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
       }
       178.toByte() -> {
         (readValue(buffer) as Long?)?.let {
-          WireChangePhase.ofRaw(it.toInt())
+          WireSheetItemKind.ofRaw(it.toInt())
         }
       }
       179.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          WireCapabilities.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          WireSheetDetent.ofRaw(it.toInt())
         }
       }
       180.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          WireEdgeInsets.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          WireChangePhase.ofRaw(it.toInt())
         }
       }
       181.toByte() -> {
-        (readValue(buffer) as? List<Any?>)?.let {
-          WireLiquidGlassConfig.fromList(it)
+        (readValue(buffer) as Long?)?.let {
+          WireSheetAction.ofRaw(it.toInt())
         }
       }
       182.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireIosButtonOptions.fromList(it)
+          WireCapabilities.fromList(it)
         }
       }
       183.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireAndroidButtonColors.fromList(it)
+          WireEdgeInsets.fromList(it)
         }
       }
       184.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireAndroidButtonElevation.fromList(it)
+          WireLiquidGlassConfig.fromList(it)
         }
       }
       185.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireAndroidBorderStroke.fromList(it)
+          WireIosButtonOptions.fromList(it)
         }
       }
       186.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireAndroidButtonOptions.fromList(it)
+          WireAndroidButtonColors.fromList(it)
         }
       }
       187.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireThemeContext.fromList(it)
+          WireAndroidButtonElevation.fromList(it)
         }
       }
       188.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireButtonProps.fromList(it)
+          WireAndroidBorderStroke.fromList(it)
         }
       }
       189.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireTextProps.fromList(it)
+          WireAndroidButtonOptions.fromList(it)
         }
       }
       190.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireIconProps.fromList(it)
+          WireThemeContext.fromList(it)
         }
       }
       191.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDividerProps.fromList(it)
+          WireButtonProps.fromList(it)
         }
       }
       192.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireSurfaceProps.fromList(it)
+          WireTextProps.fromList(it)
         }
       }
       193.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireItem.fromList(it)
+          WireIconProps.fromList(it)
         }
       }
       194.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireAppBarProps.fromList(it)
+          WireDividerProps.fromList(it)
         }
       }
       195.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDestinationsProps.fromList(it)
+          WireSurfaceProps.fromList(it)
         }
       }
       196.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireToolbarProps.fromList(it)
+          WireItem.fromList(it)
         }
       }
       197.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireListRow.fromList(it)
+          WireAppBarProps.fromList(it)
         }
       }
       198.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireListSectionProps.fromList(it)
+          WireDestinationsProps.fromList(it)
         }
       }
       199.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireToggleProps.fromList(it)
+          WireToolbarProps.fromList(it)
         }
       }
       200.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireChipProps.fromList(it)
+          WireListRow.fromList(it)
         }
       }
       201.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireIconButtonProps.fromList(it)
+          WireListSectionProps.fromList(it)
         }
       }
       202.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireSliderProps.fromList(it)
+          WireToggleProps.fromList(it)
         }
       }
       203.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireStepperProps.fromList(it)
+          WireChipProps.fromList(it)
         }
       }
       204.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WirePickerProps.fromList(it)
+          WireIconButtonProps.fromList(it)
         }
       }
       205.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireButtonGroupProps.fromList(it)
+          WireSliderProps.fromList(it)
         }
       }
       206.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireMenuItem.fromList(it)
+          WireStepperProps.fromList(it)
         }
       }
       207.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireMenuProps.fromList(it)
+          WirePickerProps.fromList(it)
         }
       }
       208.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireFabProps.fromList(it)
+          WireButtonGroupProps.fromList(it)
         }
       }
       209.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireTextFieldProps.fromList(it)
+          WireMenuItem.fromList(it)
         }
       }
       210.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDateProps.fromList(it)
+          WireMenuProps.fromList(it)
         }
       }
       211.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireProgressProps.fromList(it)
+          WireFabProps.fromList(it)
         }
       }
       212.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireBadgeProps.fromList(it)
+          WireTextFieldProps.fromList(it)
         }
       }
       213.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireBannerProps.fromList(it)
+          WireDateProps.fromList(it)
         }
       }
       214.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireTextSpan.fromList(it)
+          WireProgressProps.fromList(it)
         }
       }
       215.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireRichTextProps.fromList(it)
+          WireBadgeProps.fromList(it)
         }
       }
       216.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireImageSource.fromList(it)
+          WireBannerProps.fromList(it)
         }
       }
       217.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireImageProps.fromList(it)
+          WireTextSpan.fromList(it)
         }
       }
       218.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireCarouselItem.fromList(it)
+          WireRichTextProps.fromList(it)
         }
       }
       219.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireCarouselProps.fromList(it)
+          WireImageSource.fromList(it)
         }
       }
       220.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDialogProps.fromList(it)
+          WireImageProps.fromList(it)
         }
       }
       221.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireViewConfig.fromList(it)
+          WireCarouselItem.fromList(it)
         }
       }
       222.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WirePressedEvent.fromList(it)
+          WireCarouselProps.fromList(it)
         }
       }
       223.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireItemPressedEvent.fromList(it)
+          WireDialogProps.fromList(it)
         }
       }
       224.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireItemToggledEvent.fromList(it)
+          WireSheetItem.fromList(it)
         }
       }
       225.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireToggledEvent.fromList(it)
+          WireSheetSection.fromList(it)
         }
       }
       226.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireRangeEvent.fromList(it)
+          WireSheetProps.fromList(it)
         }
       }
       227.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireTextChangedEvent.fromList(it)
+          WireViewConfig.fromList(it)
         }
       }
       228.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireTextSubmittedEvent.fromList(it)
+          WirePressedEvent.fromList(it)
         }
       }
       229.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireFocusEvent.fromList(it)
+          WireItemPressedEvent.fromList(it)
         }
       }
       230.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDateEvent.fromList(it)
+          WireItemToggledEvent.fromList(it)
         }
       }
       231.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireImageEvent.fromList(it)
+          WireToggledEvent.fromList(it)
         }
       }
       232.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireViewEvent.fromList(it)
+          WireRangeEvent.fromList(it)
         }
       }
       233.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireApplyResult.fromList(it)
+          WireTextChangedEvent.fromList(it)
         }
       }
       234.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
-          WireDiagnostic.fromList(it)
+          WireTextSubmittedEvent.fromList(it)
         }
       }
       235.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireFocusEvent.fromList(it)
+        }
+      }
+      236.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireDateEvent.fromList(it)
+        }
+      }
+      237.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireSheetEvent.fromList(it)
+        }
+      }
+      238.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireImageEvent.fromList(it)
+        }
+      }
+      239.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireViewEvent.fromList(it)
+        }
+      }
+      240.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireApplyResult.fromList(it)
+        }
+      }
+      241.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          WireDiagnostic.fromList(it)
+        }
+      }
+      242.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           WireColors.fromList(it)
         }
@@ -5100,236 +5493,264 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(177)
         writeValue(stream, value.raw.toLong())
       }
-      is WireChangePhase -> {
+      is WireSheetItemKind -> {
         stream.write(178)
         writeValue(stream, value.raw.toLong())
       }
-      is WireCapabilities -> {
+      is WireSheetDetent -> {
         stream.write(179)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is WireEdgeInsets -> {
+      is WireChangePhase -> {
         stream.write(180)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is WireLiquidGlassConfig -> {
+      is WireSheetAction -> {
         stream.write(181)
-        writeValue(stream, value.toList())
+        writeValue(stream, value.raw.toLong())
       }
-      is WireIosButtonOptions -> {
+      is WireCapabilities -> {
         stream.write(182)
         writeValue(stream, value.toList())
       }
-      is WireAndroidButtonColors -> {
+      is WireEdgeInsets -> {
         stream.write(183)
         writeValue(stream, value.toList())
       }
-      is WireAndroidButtonElevation -> {
+      is WireLiquidGlassConfig -> {
         stream.write(184)
         writeValue(stream, value.toList())
       }
-      is WireAndroidBorderStroke -> {
+      is WireIosButtonOptions -> {
         stream.write(185)
         writeValue(stream, value.toList())
       }
-      is WireAndroidButtonOptions -> {
+      is WireAndroidButtonColors -> {
         stream.write(186)
         writeValue(stream, value.toList())
       }
-      is WireThemeContext -> {
+      is WireAndroidButtonElevation -> {
         stream.write(187)
         writeValue(stream, value.toList())
       }
-      is WireButtonProps -> {
+      is WireAndroidBorderStroke -> {
         stream.write(188)
         writeValue(stream, value.toList())
       }
-      is WireTextProps -> {
+      is WireAndroidButtonOptions -> {
         stream.write(189)
         writeValue(stream, value.toList())
       }
-      is WireIconProps -> {
+      is WireThemeContext -> {
         stream.write(190)
         writeValue(stream, value.toList())
       }
-      is WireDividerProps -> {
+      is WireButtonProps -> {
         stream.write(191)
         writeValue(stream, value.toList())
       }
-      is WireSurfaceProps -> {
+      is WireTextProps -> {
         stream.write(192)
         writeValue(stream, value.toList())
       }
-      is WireItem -> {
+      is WireIconProps -> {
         stream.write(193)
         writeValue(stream, value.toList())
       }
-      is WireAppBarProps -> {
+      is WireDividerProps -> {
         stream.write(194)
         writeValue(stream, value.toList())
       }
-      is WireDestinationsProps -> {
+      is WireSurfaceProps -> {
         stream.write(195)
         writeValue(stream, value.toList())
       }
-      is WireToolbarProps -> {
+      is WireItem -> {
         stream.write(196)
         writeValue(stream, value.toList())
       }
-      is WireListRow -> {
+      is WireAppBarProps -> {
         stream.write(197)
         writeValue(stream, value.toList())
       }
-      is WireListSectionProps -> {
+      is WireDestinationsProps -> {
         stream.write(198)
         writeValue(stream, value.toList())
       }
-      is WireToggleProps -> {
+      is WireToolbarProps -> {
         stream.write(199)
         writeValue(stream, value.toList())
       }
-      is WireChipProps -> {
+      is WireListRow -> {
         stream.write(200)
         writeValue(stream, value.toList())
       }
-      is WireIconButtonProps -> {
+      is WireListSectionProps -> {
         stream.write(201)
         writeValue(stream, value.toList())
       }
-      is WireSliderProps -> {
+      is WireToggleProps -> {
         stream.write(202)
         writeValue(stream, value.toList())
       }
-      is WireStepperProps -> {
+      is WireChipProps -> {
         stream.write(203)
         writeValue(stream, value.toList())
       }
-      is WirePickerProps -> {
+      is WireIconButtonProps -> {
         stream.write(204)
         writeValue(stream, value.toList())
       }
-      is WireButtonGroupProps -> {
+      is WireSliderProps -> {
         stream.write(205)
         writeValue(stream, value.toList())
       }
-      is WireMenuItem -> {
+      is WireStepperProps -> {
         stream.write(206)
         writeValue(stream, value.toList())
       }
-      is WireMenuProps -> {
+      is WirePickerProps -> {
         stream.write(207)
         writeValue(stream, value.toList())
       }
-      is WireFabProps -> {
+      is WireButtonGroupProps -> {
         stream.write(208)
         writeValue(stream, value.toList())
       }
-      is WireTextFieldProps -> {
+      is WireMenuItem -> {
         stream.write(209)
         writeValue(stream, value.toList())
       }
-      is WireDateProps -> {
+      is WireMenuProps -> {
         stream.write(210)
         writeValue(stream, value.toList())
       }
-      is WireProgressProps -> {
+      is WireFabProps -> {
         stream.write(211)
         writeValue(stream, value.toList())
       }
-      is WireBadgeProps -> {
+      is WireTextFieldProps -> {
         stream.write(212)
         writeValue(stream, value.toList())
       }
-      is WireBannerProps -> {
+      is WireDateProps -> {
         stream.write(213)
         writeValue(stream, value.toList())
       }
-      is WireTextSpan -> {
+      is WireProgressProps -> {
         stream.write(214)
         writeValue(stream, value.toList())
       }
-      is WireRichTextProps -> {
+      is WireBadgeProps -> {
         stream.write(215)
         writeValue(stream, value.toList())
       }
-      is WireImageSource -> {
+      is WireBannerProps -> {
         stream.write(216)
         writeValue(stream, value.toList())
       }
-      is WireImageProps -> {
+      is WireTextSpan -> {
         stream.write(217)
         writeValue(stream, value.toList())
       }
-      is WireCarouselItem -> {
+      is WireRichTextProps -> {
         stream.write(218)
         writeValue(stream, value.toList())
       }
-      is WireCarouselProps -> {
+      is WireImageSource -> {
         stream.write(219)
         writeValue(stream, value.toList())
       }
-      is WireDialogProps -> {
+      is WireImageProps -> {
         stream.write(220)
         writeValue(stream, value.toList())
       }
-      is WireViewConfig -> {
+      is WireCarouselItem -> {
         stream.write(221)
         writeValue(stream, value.toList())
       }
-      is WirePressedEvent -> {
+      is WireCarouselProps -> {
         stream.write(222)
         writeValue(stream, value.toList())
       }
-      is WireItemPressedEvent -> {
+      is WireDialogProps -> {
         stream.write(223)
         writeValue(stream, value.toList())
       }
-      is WireItemToggledEvent -> {
+      is WireSheetItem -> {
         stream.write(224)
         writeValue(stream, value.toList())
       }
-      is WireToggledEvent -> {
+      is WireSheetSection -> {
         stream.write(225)
         writeValue(stream, value.toList())
       }
-      is WireRangeEvent -> {
+      is WireSheetProps -> {
         stream.write(226)
         writeValue(stream, value.toList())
       }
-      is WireTextChangedEvent -> {
+      is WireViewConfig -> {
         stream.write(227)
         writeValue(stream, value.toList())
       }
-      is WireTextSubmittedEvent -> {
+      is WirePressedEvent -> {
         stream.write(228)
         writeValue(stream, value.toList())
       }
-      is WireFocusEvent -> {
+      is WireItemPressedEvent -> {
         stream.write(229)
         writeValue(stream, value.toList())
       }
-      is WireDateEvent -> {
+      is WireItemToggledEvent -> {
         stream.write(230)
         writeValue(stream, value.toList())
       }
-      is WireImageEvent -> {
+      is WireToggledEvent -> {
         stream.write(231)
         writeValue(stream, value.toList())
       }
-      is WireViewEvent -> {
+      is WireRangeEvent -> {
         stream.write(232)
         writeValue(stream, value.toList())
       }
-      is WireApplyResult -> {
+      is WireTextChangedEvent -> {
         stream.write(233)
         writeValue(stream, value.toList())
       }
-      is WireDiagnostic -> {
+      is WireTextSubmittedEvent -> {
         stream.write(234)
         writeValue(stream, value.toList())
       }
-      is WireColors -> {
+      is WireFocusEvent -> {
         stream.write(235)
+        writeValue(stream, value.toList())
+      }
+      is WireDateEvent -> {
+        stream.write(236)
+        writeValue(stream, value.toList())
+      }
+      is WireSheetEvent -> {
+        stream.write(237)
+        writeValue(stream, value.toList())
+      }
+      is WireImageEvent -> {
+        stream.write(238)
+        writeValue(stream, value.toList())
+      }
+      is WireViewEvent -> {
+        stream.write(239)
+        writeValue(stream, value.toList())
+      }
+      is WireApplyResult -> {
+        stream.write(240)
+        writeValue(stream, value.toList())
+      }
+      is WireDiagnostic -> {
+        stream.write(241)
+        writeValue(stream, value.toList())
+      }
+      is WireColors -> {
+        stream.write(242)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
