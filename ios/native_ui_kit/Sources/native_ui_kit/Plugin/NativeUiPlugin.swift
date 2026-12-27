@@ -28,7 +28,15 @@ public final class NativeUiPlugin: NSObject, FlutterPlugin, NativeUiHostApi {
         registry: instance.registry,
         hostViewController: registrar.viewController
       )
-      registrar.register(factory, withId: Self.viewType)
+      // Flutter's default policy holds touches back until its own gestures decide,
+      // and `UITabBar` on iOS 26 and later then never sees a tap.
+      // https://github.com/flutter/flutter/issues/175099
+      registrar.register(
+        factory,
+        withId: Self.viewType,
+        gestureRecognizersBlockingPolicy:
+          FlutterPlatformViewGestureRecognizersBlockingPolicyDoNotBlockGesture
+      )
     }
   }
 
