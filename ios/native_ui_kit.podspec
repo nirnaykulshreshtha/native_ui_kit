@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'native_ui_kit'
-  s.version          = '0.1.1'
+  s.version          = '0.1.2'
   s.summary          = 'Native Flutter UI design system powered by SwiftUI + Liquid Glass on iOS and Jetpack Compose + Material 3 Expressive on Android.'
   s.description      = <<-DESC
 Native Flutter UI design system library rendering SwiftUI with Apple Liquid Glass on iOS and Jetpack Compose with Material 3 Expressive on Android.

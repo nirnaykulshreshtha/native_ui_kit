@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - iOS buttons, icon buttons, menus and text fields use the system's Liquid Glass by default on iOS 26 and later.
 - Added media icon tokens: skip previous and next, ten second skips, speed, full screen and its exit, fill and fit, and picture in picture.
