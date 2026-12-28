@@ -38,10 +38,13 @@ struct NativeTextFieldView: View {
             .foregroundStyle(.secondary).accessibilityHidden(true)
         }
       }
-      .padding(.horizontal, plain ? 0 : 14)
+      .padding(.horizontal, plain ? 0 : 16)
       .padding(.vertical, multiline ? 10 : 0)
       .frame(minHeight: max(props.kind == .search ? fieldHeight - 8 : fieldHeight, 40))
-      .background(background)
+      .modifier(
+        FieldSurface(
+          style: props.style, search: props.kind == .search, multiline: multiline,
+          focused: focused, error: props.errorText != nil))
       .contentShape(Rectangle())
       .onTapGesture { focused = true }
       if let note = props.errorText ?? props.helperText {
@@ -59,23 +62,6 @@ struct NativeTextFieldView: View {
 
   private var multiline: Bool { props.kind == .editor }
   private var plain: Bool { props.style == .plain && props.kind != .search }
-
-  @ViewBuilder
-  private var background: some View {
-    let shape = RoundedRectangle(
-      cornerRadius: props.kind == .search ? 20 : 12, style: .continuous)
-    let error = props.errorText != nil
-    if plain {
-      Color.clear
-    } else if props.style == .outlined {
-      shape.strokeBorder(
-        error ? Color.red : focused ? .accentColor : Color(uiColor: .separator),
-        lineWidth: focused || error ? 2 : 1)
-    } else {
-      shape.fill(Color(uiColor: .secondarySystemFill))
-        .overlay(shape.strokeBorder(error ? Color.red : .clear, lineWidth: 2))
-    }
-  }
 
   private var text: Binding<String> {
     Binding(
@@ -139,6 +125,43 @@ struct NativeTextFieldView: View {
     case .send: .send
     case .go: .go
     case .newline: .return
+    }
+  }
+}
+
+/// The system's Liquid Glass on iOS 26, and its standard fill before that.
+private struct FieldSurface: ViewModifier {
+  let style: WireTextFieldStyle
+  let search: Bool
+  let multiline: Bool
+  let focused: Bool
+  let error: Bool
+
+  @ViewBuilder
+  func body(content: Content) -> some View {
+    let shape = RoundedRectangle(cornerRadius: search ? 20 : 12, style: .continuous)
+    if style == .plain && !search {
+      content
+    } else if style == .outlined {
+      content.background(
+        shape.strokeBorder(
+          error ? Color.red : focused ? .accentColor : Color(uiColor: .separator),
+          lineWidth: focused || error ? 2 : 1))
+    } else if #available(iOS 26.0, *) {
+      if multiline {
+        let glassShape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        content
+          .glassEffect(.regular.interactive(), in: glassShape)
+          .overlay(glassShape.strokeBorder(error ? Color.red : .clear, lineWidth: 2))
+      } else {
+        content
+          .glassEffect(.regular.interactive(), in: Capsule())
+          .overlay(Capsule().strokeBorder(error ? Color.red : .clear, lineWidth: 2))
+      }
+    } else {
+      content.background(
+        shape.fill(Color(uiColor: .secondarySystemFill))
+          .overlay(shape.strokeBorder(error ? Color.red : .clear, lineWidth: 2)))
     }
   }
 }

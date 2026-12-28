@@ -6,21 +6,18 @@ struct VariantButtonStyle: ViewModifier {
   @ViewBuilder
   func body(content: Content) -> some View {
     switch variant {
-    case .automatic: content.buttonStyle(.automatic)
-    case .filled: content.buttonStyle(.borderedProminent)
-    case .tonal, .elevated, .outlined: content.buttonStyle(.bordered)
     case .text: content.buttonStyle(.borderless)
-    case .glass:
-      if #available(iOS 26.0, *) {
-        content.buttonStyle(.glass)
-      } else {
-        content.buttonStyle(.bordered)
-      }
-    case .glassProminent:
+    case .filled, .glassProminent:
       if #available(iOS 26.0, *) {
         content.buttonStyle(.glassProminent)
       } else {
         content.buttonStyle(.borderedProminent)
+      }
+    case .automatic, .tonal, .elevated, .outlined, .glass:
+      if #available(iOS 26.0, *) {
+        content.buttonStyle(.glass)
+      } else {
+        content.buttonStyle(.bordered)
       }
     }
   }

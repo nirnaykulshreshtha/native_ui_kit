@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* iOS buttons, icon buttons, menus and text fields use the system's Liquid Glass
+  by default on iOS 26 and later.
+
 ## 0.1.1
 
 - Added `showNativeSheet`: the system's own sheet with native rows, choices, switches, fields, segments, row menus, progress, and steps.

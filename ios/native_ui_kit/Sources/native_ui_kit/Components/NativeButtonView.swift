@@ -146,10 +146,10 @@ struct NativeButtonView: View {
     if let iosStyle {
       return iosStyle
     }
+    // Glass styles fall back to the bordered ones before iOS 26.
     switch variant {
-    case .automatic: return .automatic
-    case .filled: return .borderedProminent
-    case .tonal, .elevated, .outlined: return .bordered
+    case .filled: return .glassProminent
+    case .automatic, .tonal, .elevated, .outlined: return .glass
     case .text: return .borderless
     case .glass: return .glass
     case .glassProminent: return .glassProminent
