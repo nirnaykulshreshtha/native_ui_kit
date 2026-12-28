@@ -94,7 +94,7 @@ The same screens from the example app, on an iPhone 14 Pro (iOS) and an Android 
 
 ```yaml
 dependencies:
-  native_ui_kit: ^0.1.2
+  native_ui_kit: ^0.1.3
 ```
 
 Then run `flutter pub get`.

@@ -1,5 +1,5 @@
 group = "dev.nativeui.native_ui_kit"
-version = "0.1.2"
+version = "0.1.3"
 
 buildscript {
     val kotlinVersion = "2.4.20"

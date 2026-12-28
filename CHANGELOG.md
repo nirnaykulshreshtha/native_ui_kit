@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Fixed Android icon buttons ignoring every press.
 - Fixed Android icon buttons drawing black icons in dark themes, which made them look disabled.
