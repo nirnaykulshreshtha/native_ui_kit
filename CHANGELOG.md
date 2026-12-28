@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed Android icon buttons ignoring every press.
+- Fixed Android icon buttons drawing black icons in dark themes, which made them look disabled.
+- Added `gestureRecognizers` to `NativeIconButton`.
+
 ## 0.1.2
 
 - iOS buttons, icon buttons, menus and text fields use the system's Liquid Glass by default on iOS 26 and later.

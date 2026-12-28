@@ -100,8 +100,8 @@ import dev.nativeui.native_ui_kit.theme.LocalReduceMotion
 
 /** Emits a press unless the button is loading. */
 internal fun NativeViewState.emitPressed() {
-    val props = config?.props as? WireButtonProps ?: return
-    if (!props.loading) emit(WirePressedEvent())
+    if ((config?.props as? WireButtonProps)?.loading == true) return
+    emit(WirePressedEvent())
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

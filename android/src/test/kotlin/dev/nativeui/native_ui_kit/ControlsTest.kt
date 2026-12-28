@@ -1,6 +1,7 @@
 package dev.nativeui.native_ui_kit
 
 import dev.nativeui.native_ui_kit.bridge.*
+import dev.nativeui.native_ui_kit.components.emitPressed
 import dev.nativeui.native_ui_kit.components.limitText
 import dev.nativeui.native_ui_kit.renderer.ProtocolSpec
 import dev.nativeui.native_ui_kit.renderer.ValidationOutcome
@@ -98,6 +99,18 @@ class ControlsTest {
         assertEquals("abc", shown<WireTextFieldProps>().text)
         registry.createOrUpdateView(config(field.copy(text = ""), revision = 3L, acked = 2L))
         assertEquals("", shown<WireTextFieldProps>().text)
+    }
+
+    @Test
+    fun `pressing an icon button reaches Dart`() {
+        val button = WireIconButtonProps(
+            icon = WireIconToken.entries.first(),
+            style = WireIconButtonStyle.TONAL,
+            size = WireAndroidButtonSize.SMALL,
+        )
+        registry.createOrUpdateView(config(button))
+        state.emitPressed()
+        assertTrue(sink.events.single().payload is WirePressedEvent)
     }
 
     @Test

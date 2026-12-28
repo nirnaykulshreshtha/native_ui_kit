@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../bridge/messages.g.dart';
@@ -39,6 +41,7 @@ class NativeIconButton extends NativeComponentWidget {
     this.android = const NativeIconButtonAndroidOptions(),
     this.badge,
     this.color,
+    this.gestureRecognizers = const <Factory<OneSequenceGestureRecognizer>>{},
     super.testId,
     super.policy,
   }) : selected = null,
@@ -57,6 +60,7 @@ class NativeIconButton extends NativeComponentWidget {
     this.ios,
     this.android = const NativeIconButtonAndroidOptions(),
     this.color,
+    this.gestureRecognizers = const <Factory<OneSequenceGestureRecognizer>>{},
     super.testId,
     super.policy,
   }) : onPressed = null,
@@ -95,6 +99,10 @@ class NativeIconButton extends NativeComponentWidget {
   /// Tint.
   final Color? color;
 
+  /// Gestures the button claims from Flutter. Inside a widget that recognizes
+  /// drags, an eager recognizer hands it each touch at once, not on release.
+  final Set<Factory<OneSequenceGestureRecognizer>> gestureRecognizers;
+
   @override
   Widget build(BuildContext context) => host(
     componentId: NativeComponentIds.iconButton,
@@ -114,6 +122,7 @@ class NativeIconButton extends NativeComponentWidget {
     ),
     controlled: selected != null,
     passive: false,
+    gestures: gestureRecognizers,
     onEvent: onPressed == null && onChanged == null
         ? null
         : (payload) {

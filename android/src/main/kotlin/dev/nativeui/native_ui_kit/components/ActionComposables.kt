@@ -5,11 +5,21 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.nativeui.native_ui_kit.bridge.*
+
+/**
+ * Content color for a tinted container. Unspecified keeps the style's own
+ * color, which `contentColorFor` would replace with the ambient one.
+ */
+@Composable
+private fun contentOn(container: Color): Color =
+    if (container.isSpecified) contentColorFor(container) else Color.Unspecified
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -46,11 +56,16 @@ internal fun NativeIconButtonContent(
         when (style) {
             WireIconButtonStyle.FILLED -> FilledIconToggleButton(
                 selected, onToggle, shapes, modifier, enabled,
-                IconButtonDefaults.filledIconToggleButtonColors(checkedContainerColor = tint), content = content,
+                IconButtonDefaults.filledIconToggleButtonColors(
+                    checkedContainerColor = tint, checkedContentColor = contentOn(tint),
+                ), content = content,
             )
             WireIconButtonStyle.TONAL -> FilledTonalIconToggleButton(
                 selected, onToggle, shapes, modifier, enabled,
-                IconButtonDefaults.filledTonalIconToggleButtonColors(checkedContainerColor = tint), content = content,
+                IconButtonDefaults.filledTonalIconToggleButtonColors(
+                    contentColor = Color.Unspecified,
+                    checkedContainerColor = tint, checkedContentColor = contentOn(tint),
+                ), content = content,
             )
             WireIconButtonStyle.OUTLINED ->
                 OutlinedIconToggleButton(selected, onToggle, shapes, modifier, enabled, content = content)
@@ -66,17 +81,17 @@ internal fun NativeIconButtonContent(
         when (style) {
             WireIconButtonStyle.FILLED -> FilledIconButton(
                 onPress, shapes, modifier, enabled,
-                IconButtonDefaults.filledIconButtonColors(containerColor = tint), content = content,
+                IconButtonDefaults.filledIconButtonColors(containerColor = tint, contentColor = contentOn(tint)), content = content,
             )
             WireIconButtonStyle.TONAL -> FilledTonalIconButton(
                 onPress, shapes, modifier, enabled,
-                IconButtonDefaults.filledTonalIconButtonColors(containerColor = tint), content = content,
+                IconButtonDefaults.filledTonalIconButtonColors(containerColor = tint, contentColor = contentOn(tint)), content = content,
             )
             WireIconButtonStyle.OUTLINED ->
                 OutlinedIconButton(onPress, shapes, modifier, enabled, content = content)
             else -> IconButton(
                 onPress, shapes, modifier, enabled,
-                IconButtonDefaults.iconButtonColors(contentColor = tint), content = content,
+                IconButtonDefaults.iconButtonColors(contentColor = tint.takeOrElse { LocalContentColor.current }), content = content,
             )
         }
     }
