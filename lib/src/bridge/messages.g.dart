@@ -176,6 +176,16 @@ enum WireIconToken {
   stop,
   music,
   video,
+  skipPrevious,
+  skipNext,
+  replay10,
+  forward10,
+  speed,
+  fullscreen,
+  fullscreenExit,
+  fillScreen,
+  fitScreen,
+  pictureInPicture,
 }
 
 enum WireButtonIconPosition { leading, trailing }

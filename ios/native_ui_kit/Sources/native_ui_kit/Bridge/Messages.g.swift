@@ -265,6 +265,16 @@ enum WireIconToken: Int, CaseIterable {
   case stop = 43
   case music = 44
   case video = 45
+  case skipPrevious = 46
+  case skipNext = 47
+  case replay10 = 48
+  case forward10 = 49
+  case speed = 50
+  case fullscreen = 51
+  case fullscreenExit = 52
+  case fillScreen = 53
+  case fitScreen = 54
+  case pictureInPicture = 55
 }
 
 enum WireButtonIconPosition: Int, CaseIterable {

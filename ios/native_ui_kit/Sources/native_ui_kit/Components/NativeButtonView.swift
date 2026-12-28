@@ -312,6 +312,16 @@ func sfSymbolName(for token: WireIconToken) -> String {
   case .stop: return "stop.fill"
   case .music: return "music.note"
   case .video: return "film"
+  case .skipPrevious: return "backward.end.fill"
+  case .skipNext: return "forward.end.fill"
+  case .replay10: return "gobackward.10"
+  case .forward10: return "goforward.10"
+  case .speed: return "speedometer"
+  case .fullscreen: return "arrow.up.left.and.arrow.down.right"
+  case .fullscreenExit: return "arrow.down.right.and.arrow.up.left"
+  case .fillScreen: return "aspectratio"
+  case .fitScreen: return "rectangle.center.inset.filled"
+  case .pictureInPicture: return "pip.enter"
   }
 }
 

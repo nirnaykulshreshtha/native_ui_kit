@@ -138,6 +138,36 @@ enum NativeIconToken {
 
   /// Film / video icon.
   video,
+
+  /// Previous track icon.
+  skipPrevious,
+
+  /// Next track icon.
+  skipNext,
+
+  /// Skip back ten seconds icon.
+  replay10,
+
+  /// Skip forward ten seconds icon.
+  forward10,
+
+  /// Playback speed icon.
+  speed,
+
+  /// Enter full screen icon.
+  fullscreen,
+
+  /// Leave full screen icon.
+  fullscreenExit,
+
+  /// Fill the screen with the picture icon.
+  fillScreen,
+
+  /// Fit the whole picture on screen icon.
+  fitScreen,
+
+  /// Picture in picture icon.
+  pictureInPicture,
 }
 
 /// Position of an icon relative to the label inside a button.

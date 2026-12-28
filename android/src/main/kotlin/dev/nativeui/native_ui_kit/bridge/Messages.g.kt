@@ -309,7 +309,17 @@ enum class WireIconToken(val raw: Int) {
   PAUSE(42),
   STOP(43),
   MUSIC(44),
-  VIDEO(45);
+  VIDEO(45),
+  SKIP_PREVIOUS(46),
+  SKIP_NEXT(47),
+  REPLAY10(48),
+  FORWARD10(49),
+  SPEED(50),
+  FULLSCREEN(51),
+  FULLSCREEN_EXIT(52),
+  FILL_SCREEN(53),
+  FIT_SCREEN(54),
+  PICTURE_IN_PICTURE(55);
 
   companion object {
     private val pigeonValues = values()

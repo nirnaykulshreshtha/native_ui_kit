@@ -490,5 +490,15 @@ internal fun WireIconToken.toImageVector(): ImageVector {
         WireIconToken.STOP -> TokenVectors.stop
         WireIconToken.MUSIC -> TokenVectors.music
         WireIconToken.VIDEO -> TokenVectors.video
+        WireIconToken.SKIP_PREVIOUS -> TokenVectors.skipPrevious
+        WireIconToken.SKIP_NEXT -> TokenVectors.skipNext
+        WireIconToken.REPLAY10 -> TokenVectors.replay10
+        WireIconToken.FORWARD10 -> TokenVectors.forward10
+        WireIconToken.SPEED -> TokenVectors.speed
+        WireIconToken.FULLSCREEN -> TokenVectors.fullscreen
+        WireIconToken.FULLSCREEN_EXIT -> TokenVectors.fullscreenExit
+        WireIconToken.FILL_SCREEN -> TokenVectors.fillScreen
+        WireIconToken.FIT_SCREEN -> TokenVectors.fitScreen
+        WireIconToken.PICTURE_IN_PICTURE -> TokenVectors.pictureInPicture
     }
 }
