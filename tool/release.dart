@@ -246,6 +246,43 @@ void _tagAndPush(Version version) {
     );
   }
   stdout.writeln('Published $version and pushed $tag.');
+  _createGitHubRelease(version);
+}
+
+/// A tag alone does not show under Releases on GitHub. A failure here only
+/// warns: the version is already published and pushed.
+void _createGitHubRelease(Version version) {
+  final tag = 'v$version';
+  final notes = _notesFor(File(_changelog).readAsStringSync(), '$version');
+  final file = File('${Directory.systemTemp.createTempSync().path}/notes.md')
+    ..writeAsStringSync('${notes ?? 'Release $version'}\n');
+  final args = <String>[
+    'release',
+    'create',
+    tag,
+    '--verify-tag',
+    '--title',
+    '$_package $version',
+    '--notes-file',
+    file.path,
+    if (version.pre != null) '--prerelease',
+  ];
+  String error;
+  try {
+    final result = Process.runSync('gh', args);
+    if (result.exitCode == 0) {
+      stdout.writeln('Created the GitHub release for $tag.');
+      file.parent.deleteSync(recursive: true);
+      return;
+    }
+    error = (result.stderr as String).trim();
+  } on ProcessException catch (e) {
+    error = e.message;
+  }
+  stderr.writeln(
+    'Could not create the GitHub release: $error\n'
+    'Create it with: gh ${args.map((a) => "'$a'").join(' ')}',
+  );
 }
 
 String _git(List<String> args) {
@@ -341,20 +378,22 @@ String _withVersion(String path, String version) {
       .replaceFirstMapped(_versionPattern(path), (m) => '${m[1]}$version');
 }
 
+/// The entries under "## [title]", or null when there are none.
+String? _notesFor(String changelog, String title) {
+  final section = RegExp(
+    '^## ${RegExp.escape(title)}[ \\t]*\$([\\s\\S]*?)(?=^## |(?![\\s\\S]))',
+    multiLine: true,
+  ).firstMatch(changelog);
+  final notes = section?[1]!.trim() ?? '';
+  return notes.isEmpty ? null : notes;
+}
+
 /// Renames "## Unreleased" to the new version.
 String _releaseNotes(String changelog, Version version) {
-  bool hasEntries(String title) {
-    final section = RegExp(
-      '^## ${RegExp.escape(title)}[ \\t]*\$([\\s\\S]*?)(?=^## |(?![\\s\\S]))',
-      multiLine: true,
-    ).firstMatch(changelog);
-    return section != null && section[1]!.trim().isNotEmpty;
-  }
-
   final heading = RegExp(r'^## Unreleased[ \t]*$', multiLine: true);
-  final unreleased = hasEntries('Unreleased');
+  final unreleased = _notesFor(changelog, 'Unreleased') != null;
   // The notes may already be under the version, from an earlier attempt.
-  if (hasEntries('$version')) {
+  if (_notesFor(changelog, '$version') != null) {
     if (unreleased) {
       throw ReleaseError(
         'CHANGELOG.md has both "## $version" and unreleased notes. Merge them.',

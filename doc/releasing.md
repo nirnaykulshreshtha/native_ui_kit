@@ -26,7 +26,9 @@ file, the README and the changelog heading.
 3. Commits `Release X.Y.Z` and runs `dart pub publish --dry-run`, which must
    pass with no warnings.
 4. Runs `dart pub publish`. It asks you to confirm.
-5. Once pub.dev lists the version, tags `vX.Y.Z` and pushes.
+5. Once pub.dev lists the version, tags `vX.Y.Z`, pushes, and creates the
+   GitHub release from that version's changelog entries. This needs the
+   [GitHub CLI](https://cli.github.com), signed in.
 
 ## When something goes wrong
 
@@ -35,6 +37,8 @@ file, the README and the changelog heading.
   The script prints what to do.
 - If the version was published but not pushed, run the script again with no
   arguments.
+- If only the GitHub release fails, the script prints the command that creates
+  it.
 
 A published version cannot be deleted or reused. It can be retracted on pub.dev
 within 7 days.
